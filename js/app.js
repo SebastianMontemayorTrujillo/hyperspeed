@@ -17,7 +17,8 @@ function updateCaption() {
 subtitles.onchange = updateCaption;
 
 function stopParts() {
-  voice.onended = null;
+  voice.onended = voice.ontimeupdate = null;
+  stage.querySelector('.joining .active')?.classList.remove('active');
   stage.querySelector('.blend')?.removeAttribute('data-part');
 }
 
@@ -27,6 +28,15 @@ function say(id) {
   updateCaption();
   audioStatus.hidden = true;
   voice.src = 'data:audio/mpeg;base64,' + clips[id];
+  const joining = stage.querySelector('.joining');
+  if (joining && id.startsWith('junta-')) {
+    // All five recordings place the vowel at 0.76 s and the blend at 1.45 s.
+    voice.ontimeupdate = () => {
+      const part = voice.currentTime < .76 ? 0 : voice.currentTime < 1.45 ? 1 : 2;
+      joining.querySelectorAll('span').forEach((el,i) => el.classList.toggle('active',i === part));
+    };
+    voice.onended = stopParts;
+  }
   voice.play().catch(error => {
     if (error.name !== 'AbortError') audioStatus.hidden = false;
   });
@@ -108,7 +118,7 @@ function valley() {
   show('El valle de Pío', `
     <button class="hero" aria-label="Escucha a Pío">${art('chick')}${art('speaker')}</button>
     <div class="row adventures">
-      <button>${art('pato')}Sonidos</button>
+      <button>${art('pato')}Lectura</button>
       <button>${art('berry')}Contar</button>
       <button>${art('colors')}Dibujar</button>
       <button>${art('computer')}Compu</button>
@@ -137,6 +147,7 @@ function finish(id) {
   const [title, caption] = {
     'reto-listo': ['¡Terminamos por hoy!', 'Inventa un reto para alguien en casa.'],
     'fin-esconder': ['¡Encontraste las fresas!', 'Dibuja cuatro estrellas. Tapa algunas con tu mano. ¿Cuántas escondiste?'],
+    'fin-letras': ['¡Encontraste la letra!', 'Dibújala en el aire con el dedo. Búscala en un cuento.'],
     'fin-leer': ['¡Descubriste las palabras!', 'Dibuja una luna. ¿Cómo cambiarías LUNA para que diga LUPA?'],
     'fin-sonidos': ['¡Todos en el nido!', 'Busca algo que empiece como mano.'],
     'fin': ['¡Todos merendaron!', 'Dibuja animales y reparte frutas de papel. ¿Y si llega uno más?'],
@@ -159,8 +170,8 @@ function hint(id, text) {
   say(id);
 }
 
-function choose(title, clip, area, first, second) {
-  const routes = [first, second, [challengeArt("estrella"), "Reto", () => challenge(area)]];
+function choose(title, clip, area, ...routes) {
+  routes.push([challengeArt('estrella'), 'Reto', () => challenge(area)]);
   show(title, '<div class="row adventures routes">' +
     routes.map(([picture, name]) => '<button>' + picture + name + '</button>').join('') +
     '</div>');
@@ -169,7 +180,8 @@ function choose(title, clip, area, first, second) {
 }
 
 function soundsMenu() {
-  choose('¿Escuchamos o leemos?', 'elige-letras', 'read',
+  choose('Vamos a leer', 'elige-letras', 'read',
+    ['<span class="letter-art" aria-hidden="true">ABC</span>', 'Letras', alphabetMenu],
     [art('pato'), 'Escuchar', () => sounds(0)],
     ['<span class="letter-art" aria-hidden="true">MA</span>', 'Leer', () => readWord(0)]);
 }
@@ -201,7 +213,7 @@ function readWord(i) {
       if (options[j] !== word) return hint('pista-leer', 'Escucha el final.');
       show('¡Lo encontraste!', `<div class="row matched"><div>${art(word)}
         <span class="word">${parts[0].toUpperCase()}<b>${parts[1].toUpperCase()}</b></span></div></div>`);
-      next('lee-' + word, () => i + 1 < readingPairs.length ? readWord(i + 1) : finish('fin-leer'));
+      next('lee-' + word, () => i + 1 < readingPairs.length ? readWord(i + 1) : readSentence());
     };
   });
   say(i ? 'leer-solo' : 'leer');

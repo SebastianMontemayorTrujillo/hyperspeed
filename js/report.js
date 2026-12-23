@@ -28,15 +28,16 @@ function showReport() {
   const oldScroll = guide.scrollTop;
   const rows = attempts.filter(e => e.first !== null).reverse();
   report.innerHTML = `<button class="back">Volver a la guía</button>
-    <h3>Primeros intentos en Reto</h3>
-    <p class="storage">${saved ? 'Un historial compartido en este navegador. No se envía a nadie.' :
+    <p class="storage">${saved && lettersSaved ? 'Un historial compartido en este navegador. No se envía a nadie.' :
       'No se pudo leer o guardar el historial. Solo se muestran datos de esta pestaña. Borrar aquí podría dejar datos en el navegador.'}</p>
+    ${letterReport()}
+    <h3>Primeros intentos en Reto</h3>
     <div class="summaries">${summary('Lectura',bank.read)}${summary('Matemáticas',bank.math)}</div>
     <p>Se reservan hasta dos preguntas nuevas por área al día. Prueben otro día antes de practicar. El repaso y los reintentos no cambian estos resultados.</p>
     <p>Escucha antes de mostrar dibujos o armar el plato. Un toque puede ser un acierto al azar. Si alguien dio la respuesta o un lector de pantalla leyó la palabra, marca la ayuda.</p>
     <div class="records"></div>
     <button class="clear">Borrar avances</button>
-    <div class="confirm" hidden><p>¿Borrar todo en este navegador? Las preguntas volverán a contar como nuevas.</p>
+    <div class="confirm" hidden><p>¿Borrar Letras y Reto en este navegador? Las preguntas volverán a contar como nuevas.</p>
       <button class="cancel">Cancelar</button> <button class="erase">Sí, borrar</button></div>`;
   const records = report.querySelector('.records');
   for (const entry of rows) {
@@ -67,7 +68,7 @@ function showReport() {
   }
   const clear = report.querySelector('.clear');
   const confirm = report.querySelector('.confirm');
-  clear.hidden = !attempts.length && saved;
+  clear.hidden = !attempts.length && !letters.length && saved && lettersSaved;
   clear.onclick = () => {
     clear.hidden = true;
     confirm.hidden = false;
@@ -79,18 +80,30 @@ function showReport() {
     clear.focus();
   };
   confirm.querySelector('.erase').onclick = () => {
+    let failed = false;
     try {
       localStorage.removeItem(logKey);
       saved = true;
+      attempts = [];
     } catch {
-      if (saved) {
-        confirm.querySelector('p').textContent = 'No se pudo borrar. El historial sigue en este navegador.';
-        return;
-      }
+      if (!saved) attempts = [];
+      failed = true;
     }
-    attempts = [];
-    if (!mode.hidden) valley();
+    try {
+      localStorage.removeItem(letterKey);
+      lettersSaved = true;
+      letters = [];
+    } catch {
+      if (!lettersSaved) letters = [];
+      failed = true;
+    }
+    if (!mode.hidden || stage.querySelector('.model,.letter-choices,.joining')) valley();
     showReport();
+    if (failed) {
+      report.querySelector('.clear').hidden = true;
+      report.querySelector('.confirm').hidden = false;
+      report.querySelector('.confirm p').textContent = 'No se pudo borrar todo. Puede quedar historial en el navegador.';
+    }
     guide.scrollTop = 0;
     report.querySelector('.back').focus();
   };

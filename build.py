@@ -23,6 +23,7 @@ def build():
         raise ValueError("Revisa los audios de voz/ y las líneas de guion.csv")
     html = read("index.html")
     for name in ("css/main.css", "css/drawing.css", "css/hidden.css", "css/challenge.css",
+                 "css/letters.css", "css/sentence.css", "js/letters.js", "js/sentence.js",
                  "assets/words.svg", "assets/valle.svg",
                  "js/progress.js", "js/challenge.js", "js/report.js", "js/hidden.js",
                  "js/stimuli.js", "js/drawing.js", "js/app.js", "LICENSE", "assets/OFL.txt",

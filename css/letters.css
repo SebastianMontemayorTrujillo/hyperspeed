@@ -1,0 +1,44 @@
+.daily,.alphabet button,.model,.joining {
+  display:flex; justify-content:center; align-items:center; font-weight:600;
+  background:#fffdf4; border:4px solid white; border-radius:clamp(14px,2.5vmin,30px);
+  box-shadow:0 5px #dcc295,0 9px 16px #2a704c32;
+}
+.daily {
+  min-height:56px; background:#006e62; color:white; box-shadow:0 5px #164737;
+  font-size:clamp(21px,3.4svh,34px); gap:.48em; border-radius:3em;
+  padding:.14em .85em .14em .44em; margin-bottom:1.5svh;
+}
+.daily .art { width:2.1em; height:2.1em }
+.daily .art:last-child { width:1em; height:1em }
+.alphabet {
+  display:grid; grid-template-columns:repeat(9,1fr); width:min(94vw,150svh,1190px);
+  gap:clamp(10px,1.5vmin,20px);
+}
+.alphabet button {
+  font-size:clamp(21px,min(4vw,6.5svh),55px); gap:.05em;
+  min-height:clamp(54px,14svh,126px); padding-bottom:.08em;
+}
+.alphabet span,.forms span { color:#006e62 }
+.model { flex-direction:column; padding:1svh 5vmin 3svh; min-width:min(46svh,86vw) }
+.forms { font-size:min(15svh,22vw,150px); line-height:1.15 }
+.model .art { width:min(27svh,48vw,280px); height:min(27svh,48vw,280px) }
+.example { font-size:min(8svh,14vw,84px) }
+.example b { color:#a93325; text-decoration:underline; text-underline-offset:.12em }
+.letter-choices button { width:min(28vw,31svh,280px); font-size:min(18vw,18svh,160px) }
+@media (max-aspect-ratio:9/10) {
+  .alphabet { grid-template-columns:repeat(6,1fr) }
+  .alphabet button { font-size:clamp(21px,5.2vw,52px); min-height:clamp(54px,10svh,115px) }
+}
+@media (max-width:510px) {
+  .alphabet { grid-template-columns:repeat(5,1fr); gap:10px 6px }
+  .alphabet button { border-width:2px; min-height:clamp(46px,8svh,80px); font-size:6.2vw }
+}
+.joining { padding:.2em .5em; font-size:min(12vw,18svh,140px); display:block }
+.joining .active { color:#a93325; text-decoration:underline; text-underline-offset:.1em }
+.joining .art { width:.65em; height:.65em; display:inline-block; color:#006e62 }
+@media (max-height:410px) {
+  .model .art { height:16svh }
+  .model { padding-block:0 1.5svh }
+  .alphabet button { min-height:46px }
+  .daily { margin-bottom:0; min-height:46px; padding-block:0 }
+}

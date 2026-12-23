@@ -89,7 +89,7 @@ for (const tablet of [false,true]) test('adaptive challenges and family report o
   const challenge = async area => { await press(area); await press('Reto'); };
   const read = () => page.locator('.challenge-word').textContent();
   const home = () => press('Volver al valle');
-  await challenge('Sonidos');
+  await challenge('Lectura');
   const word = await read();
   assert.equal(await page.locator('.choices button').count(), 0);
   assert.equal((await log())[0].first, null);
@@ -107,7 +107,7 @@ for (const tablet of [false,true]) test('adaptive challenges and family report o
   assert.equal((await log())[1].help,true);
   await home();
   await page.reload();
-  await challenge('Sonidos');
+  await challenge('Lectura');
   assert.ok(await page.getByText('Repaso',{exact:true}).isVisible());
   assert.equal((await log()).length,2);
   await home();

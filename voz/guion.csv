@@ -1,6 +1,6 @@
 clip,texto
-bienvenida,¡Hola! Elige una aventura. El pato para jugar con palabras. Las fresas para contar. Los colores para dibujar. Y la compu para usar el ratón y el teclado.
-bienvenida-ipad,¡Hola! Elige una aventura. El pato para jugar con palabras. Las fresas para contar. Los colores para dibujar. Y la compu para aprender a tocar y arrastrar.
+bienvenida,¡Vamos a jugar! Toca el pato para aprender a leer. Las fresas para contar. Los colores para dibujar. Y la compu para usar el ratón y el teclado.
+bienvenida-ipad,¡Vamos a jugar! Toca el pato para aprender a leer. Las fresas para contar. Los colores para dibujar. Y la compu para aprender a tocar y arrastrar.
 cinco,¡Llegaron dos pollitos más! Una fresa para cada uno. ¿Qué plato eliges?
 comparte,Busca al que tiene dos fresas. Puede compartir una.
 cuatro,"¡Faltaban cuatro! Con la que ya tenían, son cinco. Toca la flecha."
@@ -49,7 +49,7 @@ tecla-ipad,Toca la barra larga debajo del nido para que el pollito salte.
 todos,¡Cinco fresas! Todos tienen una. Toca la flecha para seguir.
 tres,¡Tres fresas para tres pollitos! ¿Cómo lo supiste? Toca la flecha para seguir.
 vacio,Busca al pollito que no tiene ninguna.
-elige-letras,Toca el pato para escuchar. Toca las letras para leer. La estrella es un reto con Pío.
+elige-letras,Elige el abecé para conocer las letras. El pato es para escuchar. Toca ma para leer. La estrella es un reto.
 leer,¿Qué dice aquí? Toca las letras para escuchar las dos partes. Luego elige el dibujo.
 leer-solo,"Ahora tú. ¿Qué dice aquí? Elige el dibujo. Si quieres ayuda, toca las letras."
 pista-leer,Las dos palabras empiezan igual. Toca las letras y escucha bien la última parte.
@@ -114,3 +114,76 @@ reto-boca,Aquí dice boca.
 reto-pila,Una pila.
 reto-vaca,Aquí dice vaca.
 reto-taco,Aquí dice taco.
+abecedario,Toca al pollito para jugar conmigo. También puedes elegir la letra que quieras.
+fin-letras,"¡Muy bien! Ahora, dibuja la letra en el aire con tu dedo. Busca esa letra en un cuento."
+abc-a,La a. A de abeja.
+busca-a,¿Dónde está la a?
+abc-b,"La be. Bar, barco."
+busca-b,¿Dónde está la be?
+abc-c,La ce. Co de conejo.
+busca-c,¿Dónde está la ce?
+abc-d,"La de. Del, delfín."
+busca-d,¿Dónde está la de?
+abc-e,La e. E de elefante.
+busca-e,¿Dónde está la e?
+abc-f,La efe. Fre de fresa.
+busca-f,¿Dónde está la efe?
+abc-g,La ge. Aquí suena ga de gallina.
+busca-g,¿Dónde está la ge?
+abc-h,"La hache no suena. He, helado."
+busca-h,¿Dónde está la hache?
+abc-i,La i. Is de isla.
+busca-i,¿Dónde está la i?
+abc-j,La jota. Ji de jirafa.
+busca-j,¿Dónde está la jota?
+abc-k,La ka. Ki de kiwi.
+busca-k,¿Dónde está la ka?
+abc-l,"La ele. Lu, luna."
+busca-l,¿Dónde está la ele?
+abc-m,"La eme. Mmm, ma, mano."
+busca-m,¿Dónde está la eme?
+abc-n,"La ene. Ni, nido."
+busca-n,¿Dónde está la ene?
+abc-enye,"La eñe. Ña, como en piña."
+busca-enye,¿Dónde está la eñe?
+abc-o,La o. O de oso.
+busca-o,¿Dónde está la o?
+abc-p,La pe. Pa de pato.
+busca-p,¿Dónde está la pe?
+abc-q,"La cu va con la u. Que, queso."
+busca-q,¿Dónde está la cu?
+abc-r,La erre. Aquí suena ra de ratón.
+busca-r,¿Dónde está la erre?
+abc-s,La ese. Como en sol.
+busca-s,¿Dónde está la ese?
+abc-t,"La te. Tor, tortuga."
+busca-t,¿Dónde está la te?
+abc-u,La u. Como en uva.
+busca-u,¿Dónde está la u?
+abc-v,"La uve. Vio, violín."
+busca-v,¿Dónde está la uve?
+abc-w,"La doble u. Wi, wifi."
+busca-w,¿Dónde está la doble u?
+abc-x,"La equis. Ks, como en taxi."
+busca-x,¿Dónde está la equis?
+abc-y,La ye. Yo de yoyó.
+busca-y,¿Dónde está la ye?
+abc-z,La zeta. Za de zapato.
+busca-z,¿Dónde está la zeta?
+frase-leer,"Intenta leer la frase. Si quieres ayuda, tócala. Luego toca la flecha."
+frase-oso,El oso mira al pato.
+frase-pato,El pato mira al oso.
+frase-quien,¿Quién está mirando?
+frase-a-quien,¿A quién mira?
+pista-frase-quien,Lee otra vez. ¿Quién mira al otro?
+pista-frase-a-quien,Lee otra vez. ¿A quién está mirando?
+junta-ma,"Mmm, a. Ma."
+dime-ma,¿Dónde dice ma?
+junta-me,"Mmm, e. Me."
+dime-me,¿Dónde dice me?
+junta-mi,"Mmm, i. Mi."
+dime-mi,¿Dónde dice mi?
+junta-mo,"Mmm, o. Mo."
+dime-mo,¿Dónde dice mo?
+junta-mu,"Mmm, u. Mu."
+dime-mu,¿Dónde dice mu?

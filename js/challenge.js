@@ -26,9 +26,10 @@ function saveAttempts() {
 
 // A reset or another player's turn in a second tab must not be overwritten by a stale question.
 window.addEventListener('storage', e => {
-  if (!saved || (e.key !== null && e.key !== logKey)) return;
-  if (!mode.hidden) valley();
-  loadAttempts();
+  if (e.key !== null && e.key !== logKey && e.key !== letterKey) return;
+  if (!mode.hidden || stage.querySelector('.model,.letter-choices,.joining')) valley();
+  if (saved && e.key !== letterKey) loadAttempts();
+  if (lettersSaved && e.key !== logKey) loadLetters();
   if (!report.hidden) showReport();
 });
 

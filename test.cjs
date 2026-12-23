@@ -46,7 +46,7 @@ test('four offline adventures, hints, audio and keyboard', async t => {
     assert.ok(transcript.endsWith(order.join(', o ') + '?'), transcript);
   };
   await page.evaluate(() => { Math.random = () => 0.99; });
-  await click('Sonidos');
+  await click('Lectura');
   await click('Escuchar');
   await check('pato-b');
   assert.equal(await page.locator('.choices button').first().getAttribute('aria-label'), 'luna');
@@ -62,7 +62,7 @@ test('four offline adventures, hints, audio and keyboard', async t => {
   }
   await exit();
   await page.evaluate(() => { Math.random = () => 0; });
-  await click('Sonidos');
+  await click('Lectura');
   await click('Escuchar');
   for (const [wrong, right, clue] of [
     ['luna', 'pala', 'pa'], ['mano', 'lupa', 'lu'], ['pato', 'mariposa', 'ma'],
@@ -86,7 +86,7 @@ test('four offline adventures, hints, audio and keyboard', async t => {
       const draws = [pick, 0.99, pick, 0, pick, 0.99];
       Math.random = () => draws.shift() ?? pick;
     }, reversed);
-    await click('Sonidos');
+    await click('Lectura');
     await click('Leer');
     for (const pair of [['luna', 'lupa'], ['mano', 'mapa'], ['pato', 'pala']]) {
       const [right, wrong] = reversed ? [...pair].reverse() : pair;
@@ -109,10 +109,13 @@ test('four offline adventures, hints, audio and keyboard', async t => {
       assert.equal(await page.locator('.matched .word').textContent(), right.toUpperCase());
       await click('Seguir');
     }
+    await click('Ver dibujos');
+    await click('oso');
+    await click('Seguir');
     await check('fin-leer');
     await exit();
   }
-  await click('Sonidos');
+  await click('Lectura');
   await click('Leer');
   await click('LUPA, escuchar por partes');
   await click('Guía para familias');
@@ -226,7 +229,7 @@ test('iPad touch edition, portrait and landscape', async t => {
     await tap('Quitar fresa 2');
     assert.equal(await page.locator('#cards .fruit:visible').count(), 2);
     await tap('Cerrar guía');
-    await tap('Sonidos');
+    await tap('Lectura');
     await tap('Escuchar');
     for (const answer of ['pala', 'lupa', 'mariposa', 'mapa', 'M']) {
       await tap(answer);
@@ -241,7 +244,7 @@ test('iPad touch edition, portrait and landscape', async t => {
       await tap('Seguir');
     }
     await exit();
-    await tap('Sonidos');
+    await tap('Lectura');
     await tap('Leer');
     for (let i = 0; i < 3; i++) {
       const word = (await page.locator('.blend').textContent()).toLowerCase();
@@ -252,6 +255,10 @@ test('iPad touch edition, portrait and landscape', async t => {
       await tap(word);
       await tap('Seguir');
     }
+    const [actor, object] = (await page.locator('.sentence').textContent()).match(/pato|oso/g);
+    await tap('Ver dibujos');
+    await tap(await page.evaluate(() => message) === 'frase-quien' ? actor : object);
+    await tap('Seguir');
     assert.equal(await page.evaluate(() => message), 'fin-leer');
     await exit();
     await tap('Contar');

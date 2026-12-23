@@ -12,6 +12,8 @@
   {{css/drawing.css}}
   {{css/hidden.css}}
   {{css/challenge.css}}
+  {{css/letters.css}}
+  {{css/sentence.css}}
   </style>
 </head>
 <body>
@@ -35,14 +37,21 @@
     <section id="report" hidden></section>
     <section id="cards" hidden></section>
     <div id="instructions">
-    <p>La estrella abre <b>Reto</b>. Guarden silencio en el primer intento. Las preguntas y respuestas iniciales se guardan en este navegador. Aquí pueden revisarlas y borrarlas.</p>
+    <h3>Lectura en 15 minutos</h3>
+    <p><b>2 min · Recordar.</b> Antes de dar pistas, escribe una letra de ayer en papel. Pídele su sonido. Si van a usar <b>Con Pío</b> o <b>Reto</b>, empiecen por el juego para que el primer intento sea suyo.</p>
+    <p><b>4 min · Juntar.</b> Toca el pato, luego <b>Letras → Con Pío</b>. Alarga «mmm» y acércale una a. Junten los sonidos. Cambia a por i y deja que intente leer mi.</p>
+    <p><b>6 min · Cuento.</b> Lee en voz alta. Que escoja la voz del animal. Haz una pausa y pregunta «¿Qué crees que hará?»</p>
+    <p><b>3 min · Papel.</b> Que dibuje el final y te dicte una frase. Escríbela y léela señalando las palabras. Si quedan cinco minutos, actúen el cuento.</p>
+    <p><b>Después de jugar.</b> Rueden una pelota por turnos, inventen una portería o dibujen un animal que no existe. Dejen que elija.</p>
+    <h3>Lo que queda guardado</h3>
+    <p>Este navegador guarda letras vistas, fechas y la primera elección de la última prueba contestada en otro día. La estrella abre <b>Reto</b> y guarda sus preguntas, fechas, pistas, primeras respuestas y observaciones. Aquí pueden borrar ambos historiales.</p>
     <button id="progress">Ver avances</button>
     <label><input type="checkbox" id="subtitles"> Mostrar el texto de la voz</label>
     <p>Elijan una aventura. Usen la bocina para repetir la voz. Cada historia tiene un final y una propuesta para seguir sin pantalla.</p>
     <h3>Prueba sin dar la respuesta</h3>
     <p>Comprueba que vea ambas letras. Pide que señale la I. Al cambiar de lugar, vuelve a preguntar. Si conoce los dos sonidos, recorre M e I de izquierda a derecha y espera a que los junte. En la última tarjeta toca una fruta para quitarla. ¿Cuántas quedan?</p>
     <button id="practice">Tarjetas sin pistas</button>
-    <h3>Sonidos</h3>
+    <h3>Sonidos y lectura</h3>
     <p>Di «mano» y «mapa» despacito. Las dos empiezan con la sílaba <b>ma</b>. Señala la M. ¿También está al inicio de «mesa»? Prueben con «música». Si necesita una pista, alarga la m sin añadir una vocal.</p>
     <p>En Leer, deja que intente la palabra antes de tocar las letras. Si pide ayuda, tóquenlas y escuchen las dos partes. Al día siguiente escribe LUNA en papel y cambia la N por P. ¿Qué dice ahora?</p>
     <h3>La merienda</h3>
@@ -51,8 +60,8 @@
     <h3>Dibujo y compu</h3>
     <p>Inventen otra casa para Pío en papel. ¿Cómo sale sin atravesar una pared? Cambien la puerta de lugar y sigan el nuevo camino con el dedo.</p>
     <p>Para mover a Pío en la compu pueden arrastrarlo o elegir el nido con un clic. También sirven Tab y Enter. En la hoja de dibujo, usa las flechas para mover el lápiz y espacio para empezar o dejar de pintar.</p>
-    <p>El dibujo se borra al salir. Solo se guardan los primeros intentos de Reto. Sin cuentas, anuncios, cámara ni micrófono.</p>
-    <p><small>Mariposa de GCompris © Timothée Giet, 2023. Canasta de OpenMoji © Tonia Reinhardt, 2019. También usamos ilustraciones de OpenMoji en Reto. Las imágenes se incluyen sin cambios con licencia CC BY-SA 4.0.</small></p>
+    <p>El dibujo se borra al salir. Sin cuentas, anuncios, cámara ni micrófono.</p>
+    <p><small>Mariposa de GCompris © Timothée Giet, 2023. Canasta de OpenMoji © Tonia Reinhardt, 2019. También usamos ilustraciones de OpenMoji en Letras, Leer y Reto. Las imágenes se incluyen sin cambios con licencia CC BY-SA 4.0.</small></p>
     </div>
   </dialog>
   <noscript>Activa JavaScript en el navegador para jugar.</noscript>
@@ -64,6 +73,8 @@
   {{js/drawing.js}}
   const pictures = {{pictures}};
   {{js/progress.js}}
+  {{js/letters.js}}
+  {{js/sentence.js}}
   {{js/challenge.js}}
   {{js/report.js}}
   {{js/hidden.js}}
@@ -82,6 +93,8 @@
   Digital version uses 3 to 5 berries, a basket and a counting aid. Also based on Basic Hiding (Frye et al., 2013).
   OpenMoji. Unmodified. https://creativecommons.org/licenses/by-sa/4.0/
   {{docs/imagenes.csv}}
+  GCompris click_on_letter/levels-es.json by Bruno Coudoin, CC0-1.0. Spanish letter groups adapted for three choices.
+  https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/click_on_letter/resource/levels-es.json
   {{LICENSE}}
   {{assets/OFL.txt}}
   onecourse, OC_Segblend.java and OC_Sm3c.java, created by alan (2016, 2017).

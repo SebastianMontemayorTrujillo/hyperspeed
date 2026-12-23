@@ -3,7 +3,7 @@
 .routes button:last-child { --tint:#e2dcff }
 .routes button:last-child .art { width:70%; height:65%; margin:0 }
 @media (max-aspect-ratio:9/10) {
-  .routes button:last-child { grid-column:span 2; justify-self:center }
+  .routes button:last-child:nth-child(3) { grid-column:span 2; justify-self:center }
 }
 .challenge-word { letter-spacing:.03em }
 #progress,#report button {
