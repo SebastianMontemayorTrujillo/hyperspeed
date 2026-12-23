@@ -7,6 +7,8 @@ Cuatro aventuras cortas en español de México para jugar antes de leer por cuen
 - **Dibujar** permite crear una casa, cambiar de color y deshacer un trazo. El dibujo se queda a la vista al terminar y desaparece al salir.
 - **Compu** practica mover, hacer clic, arrastrar y usar la barra espaciadora. En el iPad las instrucciones piden tocar, arrastrar y usar una barra en pantalla.
 
+En **Familias → Tarjetas sin pistas**, el juego guarda silencio. Pídele que señale la I. Cambia las letras de lugar y vuelve a preguntar. Cuando aparezca **MI**, dale tiempo para juntar los sonidos. En la última tarjeta hay tres fresas. Toca una para quitarla y pregunta «¿Cuántas quedan?». La flecha avanza a mano y la × cierra las tarjetas.
+
 Cada cuento termina con una invitación a jugar sin pantalla. La aplicación funciona sin cuenta, anuncios, cámara, micrófono, telemetría ni historial de respuestas. Las voces se incluyen en el archivo. Un servidor local puede mostrar solicitudes en la terminal.
 
 ## Preparar los dos archivos
@@ -52,6 +54,8 @@ CHANNEL=chromium NODE_PATH="$tools/node_modules" node --test test.cjs
 
 Este proyecto deriva de [BlitzCount, versión 1.8.3](https://github.com/KorbinianP/BlitzCount/tree/896501781aac0703109225cf5775e662c072126d). Conserva en [stimuli.js](js/stimuli.js) la distribución de puntos y adapta el generador de frutas. Esta rama se centra en los cuentos web. El historial mantiene la aplicación original y su versión para Android. El código y las ilustraciones originales de esta edición se distribuyen bajo [MIT](LICENSE).
 
-- La fuente Fredoka de The Fredoka Project Authors se incluye sin modificar desde [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/fredoka/v/5.3.1) con [SIL OFL 1.1](assets/OFL.txt). El compilador incluye ambas licencias en el HTML.
+- Las tarjetas toman las vocales del primer nivel en español de [GCompris](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/click_on_letter/resource/levels-es.json), de Bruno Coudoin ([CC0](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/REUSE.toml#L1468-L1471)). Se excluyó la Y para evitar la ambigüedad de su sonido.
+- La función que cambia el orden de las opciones se adaptó de [jsPsych 6.3.1](https://github.com/jspsych/jsPsych/blob/fb2ad412242e60cad5ea9531546158aa70ab9e7b/jspsych.js#L2200-L2218), de Joshua R. de Leeuw ([MIT](https://github.com/jspsych/jsPsych/blob/fb2ad412242e60cad5ea9531546158aa70ab9e7b/license.txt)).
+- La fuente Fredoka de The Fredoka Project Authors se incluye sin modificar desde [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/fredoka/v/5.3.1) con [SIL OFL 1.1](assets/OFL.txt). El compilador incluye las licencias MIT y OFL en el HTML.
 - Las narraciones son síntesis local de textos propios con Piper 1.9.2 y [es_MX-claude-high](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/es/es_MX/claude/high/MODEL_CARD). FFmpeg las convierte a MP3 mono de 22 050 Hz. Los modelos y los programas de síntesis no se distribuyen con el juego.
 - El [fragmento de *Contando animales*](PEDAGOGY.md#quantity-and-sharing) mantiene su licencia CC BY 3.0 y los créditos junto al texto. El registro bibliográfico no concede derechos sobre otras obras.

@@ -110,6 +110,13 @@ dialog .tool { font-size:30px; background:#e9f7f5 }
 dialog::backdrop { background:#10353f99 }
 dialog h2,dialog h3 { font-family:Fredoka,sans-serif; margin:12px 0 6px }
 dialog p + p { margin-top:1em }
+#practice,#cards > button { background:#006e62; color:white; border-radius:24px; margin:16px auto 0; padding:14px 24px; font-weight:600 }
+#cards > button .art { width:40px; height:40px }
+dialog:has(#cards:not([hidden])) { width:min(92vw,920px); max-width:92vw }
+#cards { clear:both; text-align:center }
+.symbols { min-height:40svh; gap:7vw; font:bold min(30vw,34svh) / 1 'Courier New',monospace }
+.symbols span { width:1.2em }
+.symbols .fruit { width:min(20vw,24svh); height:min(20vw,24svh) }
 #audio-status { position:fixed; bottom:0; width:100%; text-align:center; background:white; padding:.5em }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   button:enabled:hover:not(:active) { transform:translateY(-4px) }

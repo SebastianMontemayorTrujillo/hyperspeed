@@ -13,6 +13,14 @@ The starting assumption is that the learner recognizes some initial sounds and c
 
 A solo round is practice. Reserve the short time with a parent for the surprising parts. «¿Cómo lo supiste?» and «¿Me enseñas otra forma?» are often more informative than a second round.
 
+### A first attempt without a spoken model
+
+Open **Familias → Tarjetas sin pistas**. The adult controls the arrow. The game stays silent and records nothing. Make sure both letters are visible. Ask «¿Dónde está la i?» and wait for a point. The next card reverses the positions. A child who points to the same side twice may be following location. The third card pairs I with a different vowel to check whether the child simply avoided M.
+
+On the second card, if both sounds are familiar, slide a finger from M to I and ask «¿Cómo suenan juntas?». Say nothing else until the child responds or asks for help. If you model *mi*, count the next repetition as practice. Try *mu* on paper another day, once U is familiar.
+
+On the last card, ask the child to take one of three strawberries away by tapping it. Ask «¿Cuántas quedan?» and watch how they find out. Counting the visible berries is a valid strategy. To see if they can anticipate the result, start another day with four real objects. Ask how many will remain **before** moving one, then let the child check.
+
 ## One puzzle, two different claims
 
 Three chicks have three strawberries. One child might count both collections and say the food is enough. Another might point to a hungry chick and say it is not fair. **Both are right.** There is enough food in total, and one chick still has nothing.

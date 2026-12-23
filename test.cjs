@@ -18,6 +18,26 @@ test('four offline adventures, hints, audio and keyboard', async t => {
     await page.waitForFunction(() => voice.readyState >= 2 && !voice.error);
   };
   const exit = () => click('Volver al valle');
+  await click('Guía para familias');
+  await click('Tarjetas sin pistas');
+  const cards = page.locator('#cards');
+  for (const symbols of ['IM', 'MI']) {
+    assert.equal(await cards.locator('.symbols').textContent(), symbols);
+    assert.ok(await page.evaluate(() => voice.paused));
+    await click('Siguiente tarjeta');
+  }
+  assert.match(await cards.locator('.symbols').textContent(), /^(I[AEOU]|[AEOU]I)$/);
+  await click('Siguiente tarjeta');
+  assert.equal(await cards.locator('button.fruit').count(), 3);
+  await cards.locator('button.fruit').first().click();
+  assert.equal(await cards.getByRole('img', {name: 'Fresa', exact: true}).count(), 2);
+  assert.equal(await page.evaluate(() => document.activeElement.ariaLabel), 'Cerrar guía');
+  assert.ok(await page.evaluate(() => voice.paused));
+  await click('Cerrar guía');
+  assert.deepEqual(await page.evaluate(() => {
+    const original = Object.freeze([1, 2, 3]);
+    return shuffle(original).sort();
+  }), [1, 2, 3]);
   await click('Escucha a Pío');
   await check('bienvenida');
   await page.evaluate(() => { Math.random = () => 0.99; });
@@ -121,6 +141,13 @@ test('iPad touch edition, portrait and landscape', async t => {
     await page.waitForFunction(() => voice.currentTime > 0 && !voice.paused);
     assert.match(await page.evaluate(() => captions.bienvenida), /tocar y arrastrar/);
     assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1));
+    await tap('Guía para familias');
+    await tap('Tarjetas sin pistas');
+    assert.ok(await page.evaluate(() => voice.paused));
+    for (let i = 0; i < 3; i++) await tap('Siguiente tarjeta');
+    await tap('Quitar fresa 2');
+    assert.equal(await page.locator('#cards .fruit:visible').count(), 2);
+    await tap('Cerrar guía');
     await tap('Sonidos');
     for (const answer of ['pala', 'lupa', 'mapa', 'mapa', 'M']) {
       await tap(answer);

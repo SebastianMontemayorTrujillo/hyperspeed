@@ -37,12 +37,51 @@ listen.onclick = () => {
   say(message);
   focusSpace();
 };
-guide.onclose = focusSpace;
+const cards = document.querySelector('#cards');
+const instructions = document.querySelector('#instructions');
+guide.onclose = () => {
+  cards.hidden = true;
+  instructions.hidden = false;
+  focusSpace();
+};
 document.querySelector('#family').onclick = () => {
   voice.pause();
   guide.showModal();
 };
 home.onclick = valley;
+
+document.querySelector('#practice').onclick = () => {
+  // GCompris levels-es.json, level 1 (CC0). Use only unambiguous vowels here.
+  const letters = 'a|e|i|o|u|y'.toUpperCase().split('|');
+  const other = shuffle(letters.filter(l => l !== 'I' && l !== 'Y'))[0];
+  const trials = [['I', 'M'], ['M', 'I'], shuffle(['I', other])];
+  instructions.hidden = true;
+  cards.hidden = false;
+  guide.scrollTop = 0;
+  function advance() {
+    const pair = trials.shift();
+    if (pair) {
+      cards.innerHTML = '<div class="row symbols">' + pair.map(l => '<span>' + l + '</span>').join('') +
+        '</div><button aria-label="Siguiente tarjeta">' + art('arrow') + '</button>';
+      const arrow = cards.querySelector('button');
+      arrow.onclick = advance;
+      arrow.focus({preventScroll: true});
+    } else {
+      cards.innerHTML = '<div class="row symbols">' + [1, 2, 3].map(n =>
+        '<button class="fruit" aria-label="Quitar fresa ' + n + '">' + art('berry') + '</button>'
+      ).join('') + '</div>';
+      const row = cards.querySelector('.symbols');
+      row.querySelectorAll('button').forEach(button => {
+        button.onclick = () => {
+          row.innerHTML = ('<span class="fruit" role="img" aria-label="Fresa">' + art('berry') + '</span>').repeat(2);
+          guide.querySelector('form button').focus({preventScroll: true});
+        };
+      });
+      row.querySelector('button').focus({preventScroll: true});
+    }
+  }
+  advance();
+};
 
 function show(title, content) {
   stage.innerHTML = `<h1 tabindex="-1">${title}</h1>${content}`;
@@ -153,12 +192,15 @@ function bird(berries) {
   return `<span class="bird">${art('chick')}<span>${art('berry').repeat(berries)}</span></span>`;
 }
 
-function shuffle(values) {
-  for (let i = values.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [values[i], values[j]] = [values[j], values[i]];
+// Adapted from jsPsych 6.3.1, jspsych.js lines 2200–2218. MIT notice in LICENSE.
+function shuffle(array) {
+  const copy = array.slice();
+  let m = copy.length;
+  while (m) {
+    const i = Math.floor(Math.random() * m--);
+    [copy[m], copy[i]] = [copy[i], copy[m]];
   }
-  return values;
+  return copy;
 }
 
 const snacks = [[3, 0, 'inicio', 'tres'], [5, 0, 'cinco', 'todos'], [5, 1, 'faltan', 'cuatro']];
