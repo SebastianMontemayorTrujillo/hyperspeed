@@ -1,30 +1,3 @@
-# Reference assets / scratch
-*.png
-*.jpg
-*.jpeg
-!android/app/src/main/res/mipmap-*/*.png
-!android/app/src/main/*.png
-!fastlane/metadata/android/**/*.png
-!fastlane/metadata/android/**/*.jpg
-!fastlane/metadata/android/**/*.jpeg
-
-
 .DS_Store
-scratch/
-conversation_history.md
-blitzcount-release.keystore
-*.keystore
-*.jks
-keystore_base64.txt
-keystore.properties
-*/keystore.properties
-
-# Android build outputs and caches
-android/.gradle/
-android/build/
-android/app/build/
-android/app/src/main/assets/
-android/local.properties
 dist/
-
-
+__pycache__/

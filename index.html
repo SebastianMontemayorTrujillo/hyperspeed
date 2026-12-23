@@ -1,32 +1,57 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="es-MX">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>BlitzCount</title>
-  
-  <meta name="theme-color" content="#FFD54F">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BlitzCount">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
-
-  <link rel="stylesheet" href="css/main.css">
-  <script>
-    // Immediate safe padding default before Android evaluates WindowInsets
-    document.documentElement.style.setProperty('--safe-top', '58px');
-    document.documentElement.style.setProperty('--safe-bottom', '16px');
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#83d5ff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>El valle de Pío · Hyperspeed</title>
+  <link rel="icon" href="data:,">
+  <style>
+  {{css/main.css}}
+  {{css/drawing.css}}
+  </style>
 </head>
 <body>
-  <div id="app">
-    <div id="header-mount"></div>
-    <main id="main-mount" role="main"></main>
-    <div id="modal-mount"></div>
-  </div>
-
-  <script type="module" src="js/app.js"></script>
+  {{assets/words.svg}}
+  {{assets/valle.svg}}
+  <header>
+    <button id="home" class="tool" aria-label="Volver al valle" hidden><svg aria-hidden="true"><use href="#house"/></svg></button>
+    <span class="brand"><svg aria-hidden="true"><use href="#wing"/></svg>hyperspeed</span>
+    <div class="tools">
+      <button id="listen" class="tool" aria-label="Escuchar de nuevo"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+      <button id="family" class="tool" aria-label="Guía para familias"><svg aria-hidden="true"><use href="#book"/></svg><span>Familias</span></button>
+    </div>
+  </header>
+  <main id="stage"></main>
+  <p id="caption" hidden></p>
+  <p id="audio-status" role="status" hidden>No se oyó la voz. Prueba el botón de sonido o pide que alguien lea la pista.</p>
+  <dialog aria-labelledby="guide">
+    <form method="dialog"><button class="tool" aria-label="Cerrar guía" autofocus>×</button></form>
+    <h2 id="guide">Para jugar en familia</h2>
+    <label><input type="checkbox" id="subtitles"> Mostrar el texto de la voz</label>
+    <p>Elijan una aventura. Usen la bocina para repetir la voz. Cada historia tiene un final y una propuesta para seguir sin pantalla.</p>
+    <h3>Sonidos</h3>
+    <p>Di «mano» y «mapa» despacito. Las dos empiezan con la sílaba <b>ma</b>. Señala la M. ¿También está al inicio de «mesa»? Prueben con «mono». Si necesita una pista, alarga la m sin añadir una vocal.</p>
+    <h3>La merienda</h3>
+    <p>Dibujen cinco fresas en papel. Dale dos a un juguete y deja a otro sin fresa. Si hay tantas fresas como juguetes, ¿cómo es que alguien se quedó sin comer? Deja que te muestre una solución.</p>
+    <h3>Dibujo y compu</h3>
+    <p>Inventen otra casa para Pío en papel. ¿Cómo sale sin atravesar una pared? Cambien la puerta de lugar y sigan el nuevo camino con el dedo.</p>
+    <p>Para mover a Pío en la compu pueden arrastrarlo o elegir el nido con un clic. También sirven Tab y Enter. En la hoja de dibujo, usa las flechas para mover el lápiz y espacio para empezar o dejar de pintar.</p>
+    <p>El dibujo se borra al salir. La partida vive solo en esta ventana. Sin cuentas, anuncios, cámara ni micrófono.</p>
+  </dialog>
+  <noscript>Activa JavaScript en el navegador para jugar.</noscript>
+  <script>
+  const tablet = {{tablet}};
+  const clips = {{audio}};
+  const captions = {{captions}};
+  {{js/stimuli.js}}
+  {{js/drawing.js}}
+  {{js/app.js}}
+  </script>
+  <!--
+  {{LICENSE}}
+  {{assets/OFL.txt}}
+  -->
 </body>
 </html>
