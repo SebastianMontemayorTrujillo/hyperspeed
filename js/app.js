@@ -149,13 +149,13 @@ function hint(id, text) {
 const pairs = [
   ['pato', 'pato', ['pala', 'luna'], 'pa'],
   ['luna', 'luna', ['mano', 'lupa'], 'lu'],
-  ['mano', 'mano', ['mapa', 'pato'], 'ma'],
+  ['mano', 'mano', ['mariposa', 'pato'], 'ma', 'mariposa'],
   ['parecidas', 'mano', ['mesa', 'mapa'], 'ma'],
   ['letra', 'mesa', ['M', 'P'], 'eme']
 ];
 
 function sounds(i) {
-  const [audio, target, choices, syllable] = pairs[i];
+  const [audio, target, choices, syllable, feedback = syllable] = pairs[i];
   const letter = audio === 'letra';
   const reverse = Math.random() >= 0.5;
   const take = reverse && !letter ? '-b' : '';
@@ -182,7 +182,7 @@ function sounds(i) {
       const words = letter ? ['mano', 'mapa', 'mesa'] : [target, match];
       show(letter ? '¡La eme!' : '¡Suenan igual al inicio!', progress(i + 1) +
         `<div class="row matched">${words.map(w => `<div>${art(w)}${word(w)}</div>`).join('')}</div>`);
-      next(syllable, () => i + 1 < pairs.length ? sounds(i + 1) : finish('fin-sonidos'));
+      next(feedback, () => i + 1 < pairs.length ? sounds(i + 1) : finish('fin-sonidos'));
     };
   });
   say(audio + take);

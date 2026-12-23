@@ -62,7 +62,7 @@ main:has(.hero) h1 {
 .clue { width:min(48vw,28svh,310px); aspect-ratio:1; filter:drop-shadow(0 5px 0 #ffffffcd) }
 .choices button,.matched div { width:min(40vw,28svh,280px); aspect-ratio:1; font-size:clamp(64px,16svh,160px) }
 .choices .art,.matched .art { width:83%; height:83% }
-.matched div { width:min(28vw,28svh,280px); font-size:clamp(19px,4.6vmin,54px); aspect-ratio:.88 }
+.matched div { font-size:clamp(15px,4.6vmin,48px); aspect-ratio:.88 }
 .matched .art { height:68% }
 .word { text-transform:uppercase; letter-spacing:.025em }
 .word b { color:#a93325; text-decoration:underline; text-underline-offset:.11em }

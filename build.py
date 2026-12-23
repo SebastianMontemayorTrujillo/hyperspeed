@@ -26,6 +26,7 @@ def build():
                  "js/stimuli.js", "js/drawing.js", "js/app.js", "LICENSE", "assets/OFL.txt"):
         html = html.replace("{{" + name + "}}", read(name))
     html = html.replace("{{font}}", data(ROOT / "assets/fredoka.woff2"))
+    html = html.replace("{{mariposa}}", data(ROOT / "assets/mariposa.svg"))
     for tablet, filename in [(False, "hyperspeed.html"), (True, "ipad/index.html")]:
         keys = {key: key for key in lines if not key.endswith("-ipad")}
         if tablet:

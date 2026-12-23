@@ -20,8 +20,9 @@ lu,Luna y lupa empiezan igual. ¡Lu! Toca la flecha para seguir.
 luna,"Ahora escucha. Luna. ¿Qué palabra empieza como luna? ¿Mano, o lupa?"
 luna-b,"Ahora escucha. Luna. ¿Qué palabra empieza como luna? ¿Lupa, o mano?"
 ma,Mano y mapa empiezan igual. ¡Ma! La primera letra se llama eme. Toca la flecha.
-mano,"Otra palabra. Mano. ¿Qué palabra empieza como mano? ¿Mapa, o pato?"
-mano-b,"Otra palabra. Mano. ¿Qué palabra empieza como mano? ¿Pato, o mapa?"
+mano,"Otra palabra. Mano. ¿Qué palabra empieza como mano? ¿Mariposa, o pato?"
+mano-b,"Otra palabra. Mano. ¿Qué palabra empieza como mano? ¿Pato, o mariposa?"
+mariposa,Mano y mariposa empiezan igual. ¡Ma! Toca la flecha.
 muchas,Sobran fresas. Necesitamos solo una para cada pollito. Prueba con un plato que tenga menos.
 nido,Ahora lleva el pollito al nido. Deja apretado el botón del ratón mientras lo mueves. También puedes hacer clic en el nido.
 nido-ipad,Ahora mueve al pollito con el dedo hasta el nido. También puedes tocar el nido.
@@ -33,8 +34,8 @@ pato-b,"¡Ayuda a los pollitos a volver a su nido! Escucha. Pato. ¿Qué palabra
 pista-eme,La eme tiene dos montañitas. Mira la primera letra de mano. Inténtalo otra vez.
 pista-lu,"Escucha el principio. Lu, luna. ¿Mano, o lupa?"
 pista-lu-b,"Escucha el principio. Lu, luna. ¿Lupa, o mano?"
-pista-ma,"Escucha el principio. Ma, mano. ¿Mapa, o pato?"
-pista-ma-b,"Escucha el principio. Ma, mano. ¿Pato, o mapa?"
+pista-ma,"Escucha el principio. Ma, mano. ¿Mariposa, o pato?"
+pista-ma-b,"Escucha el principio. Ma, mano. ¿Pato, o mariposa?"
 pista-pa,"Escucha el principio. Pa, pato. ¿Pala, o luna?"
 pista-pa-b,"Escucha el principio. Pa, pato. ¿Luna, o pala?"
 pista-parecidas,"Escucha. Ma, mano. ¿Mesa, o mapa?"

@@ -44,20 +44,24 @@ test('four offline adventures, hints, audio and keyboard', async t => {
   await click('Sonidos');
   await check('pato-b');
   assert.equal(await page.locator('.choices button').first().getAttribute('aria-label'), 'luna');
-  for (const [wrong, right] of [['luna', 'pala'], ['mano', 'lupa'], ['pato', 'mapa'], ['mesa', 'mapa']]) {
+  for (const [wrong, right] of [['luna', 'pala'], ['mano', 'lupa'], ['pato', 'mariposa'], ['mesa', 'mapa']]) {
     const order = await page.locator('.choices button').evaluateAll(buttons => buttons.map(b => b.ariaLabel));
+    assert.deepEqual([...order].sort(), [wrong, right].sort());
     for (const answer of [wrong, right]) {
       const transcript = await page.evaluate(() => captions[message].toLowerCase());
       assert.ok(transcript.endsWith(order.join(', o ') + '?'));
       await click(answer);
     }
+    const feedback = await page.evaluate(() => captions[message].toLowerCase());
+    assert.ok(feedback.includes(right));
+    if (right === 'mariposa') assert.doesNotMatch(feedback, /mapa/);
     await click('Seguir');
   }
   await exit();
   await page.evaluate(() => { Math.random = () => 0; });
   await click('Sonidos');
   for (const [wrong, right, clue] of [
-    ['luna', 'pala', 'pa'], ['mano', 'lupa', 'lu'], ['pato', 'mapa', 'ma'],
+    ['luna', 'pala', 'pa'], ['mano', 'lupa', 'lu'], ['pato', 'mariposa', 'ma'],
     ['mesa', 'mapa', 'parecidas'], ['P', 'M', 'eme']
   ]) {
     if (right === 'M') {
@@ -149,8 +153,16 @@ test('iPad touch edition, portrait and landscape', async t => {
     assert.equal(await page.locator('#cards .fruit:visible').count(), 2);
     await tap('Cerrar guía');
     await tap('Sonidos');
-    for (const answer of ['pala', 'lupa', 'mapa', 'mapa', 'M']) {
+    for (const answer of ['pala', 'lupa', 'mariposa', 'mapa', 'M']) {
       await tap(answer);
+      if (answer === 'mariposa') {
+        assert.equal(await page.locator('.matched b').last().textContent(), 'ma');
+        const wordFits = () => page.locator('.matched div').last().evaluate(el => el.scrollWidth <= el.clientWidth);
+        assert.ok(await wordFits());
+        await page.setViewportSize({width: 320, height: 560});
+        assert.ok(await wordFits(), 'MARIPOSA fits the card on a narrow screen');
+        await page.setViewportSize({width, height});
+      }
       await tap('Seguir');
     }
     await exit();
