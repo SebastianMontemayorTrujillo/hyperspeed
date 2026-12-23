@@ -1,11 +1,14 @@
 # Hyperspeed · El valle de Pío
 
-Cuatro espacios de juego en español de México para jugar antes de leer por cuenta propia. Toca a Pío para escuchar el menú. Empieza por **Sonidos** o **Contar**. La bocina repite la pista actual. En **Familias** puedes activar el texto de la narración.
+Cuatro espacios de juego en español de México para jugar antes de leer por cuenta propia. Toca a Pío para escuchar el menú. Empieza por **Lectura → Letras → Con Pío**. La bocina repite la pista actual. En **Familias** puedes activar el texto de la narración.
 
-![Pío en el valle con las cuatro opciones de juego y el botón Familias](docs/valle.png)
+**[Rutina de lectura de 15 a 20 minutos](RUTINA.md)** · Un cuento corto para leer juntos y juegos con papel, pelota y peluches. También hay una versión breve en **Familias**.
 
-- **Sonidos → Escuchar** lleva cinco pollitos a su nido. Para *mano* elige entre *mariposa* y *pato*. Luego escucha la diferencia entre *mesa* y *mapa*.
-- **Sonidos → Leer** muestra una palabra y dos dibujos que empiezan igual. Intenta leerla. Tócala para escuchar las sílabas y ver cómo se juntan. Entre LUNA y LUPA solo cambia una letra.
+<img src="docs/valle.png" width="48%" alt="Pío en el valle con Lectura como primera aventura"> <img src="docs/letras.png" width="48%" alt="Las 27 letras en ambas formas y el botón Con Pío">
+
+- **Lectura → Letras** presenta las 27 letras del español. Elige una para escuchar su nombre y una palabra, o toca **Con Pío** para empezar con la M. Busca la mayúscula y la minúscula. Con M y las vocales, junta los sonidos y prueba otra vocal.
+- **Lectura → Escuchar** lleva cinco pollitos a su nido. Para *mano* elige entre *mariposa* y *pato*. Luego escucha la diferencia entre *mesa* y *mapa*.
+- **Lectura → Leer** muestra una palabra y dos dibujos que empiezan igual. Intenta leerla. Tócala para escuchar las sílabas y ver cómo se juntan. Entre LUNA y LUPA solo cambia una letra. Al final, lee una frase y descubre quién mira a quién.
 - **Contar → Repartir** reparte fresas, averigua cuántas faltan y arregla un reparto injusto moviendo una sola fruta.
 - **Contar → Esconder** invita a contar de tres a cinco fresas y tocar la canasta. Algunas desaparecen. Elige el plato con tantas fresas como se escondieron. Al terminar, la siguiente partida en esa pestaña cambia las cantidades.
 - **Dibujar** permite crear una casa, cambiar de color y deshacer un trazo. El dibujo se queda a la vista al terminar y desaparece al salir.
@@ -15,11 +18,15 @@ Cuatro espacios de juego en español de México para jugar antes de leer por cue
 
 En **Familias → Tarjetas sin pistas**, el juego guarda silencio. Pídele que señale la I. Cambia las letras de lugar y vuelve a preguntar. Cuando aparezca **MI**, dale tiempo para juntar los sonidos. En la última tarjeta hay tres fresas. Toca una para quitarla y pregunta «¿Cuántas quedan?». La flecha avanza a mano y la × cierra las tarjetas.
 
-Cada cuento termina con una invitación a jugar sin pantalla. La aplicación funciona sin cuenta, anuncios, cámara, micrófono ni telemetría. Solo Reto conserva un historial local. Las voces se incluyen en el archivo. Un servidor local puede mostrar solicitudes en la terminal.
+Cada cuento termina con una invitación a jugar sin pantalla. La aplicación funciona sin cuenta, anuncios, cámara, micrófono ni telemetría. Letras y Reto guardan los avances en el navegador. Las voces se incluyen en el archivo. Un servidor local puede mostrar solicitudes en la terminal.
 
 ## Probar algo nuevo
 
-La estrella de **Sonidos → Reto** y **Contar → Reto** abre dos turnos. Empiecen antes de practicar. Si resuelve el primero sin pista, el juego busca algo más difícil. Si necesita ayuda, busca algo más sencillo. La práctica normal sigue disponible en **Leer** y **Esconder**.
+**Letras → Con Pío** pide una minúscula por su nombre entre tres tarjetas antes de volver a enseñar su dibujo. Hagan esta prueba al comenzar otro día, antes de elegir una letra por su cuenta. Si acierta a la primera, Pío puede presentar una letra nueva. Si necesita una pista o deja la pregunta, la misma letra vuelve como práctica ese día. Siempre pueden explorar las demás.
+
+**Familias → Ver avances** separa las letras vistas de las respuestas en otro día. Conserva por letra la fecha inicial, la última visita y la primera elección de la última prueba contestada. Elegir una letra al oír su nombre todavía no demuestra que pueda leer la palabra.
+
+La estrella de **Lectura → Reto** y **Contar → Reto** abre dos turnos. Empiecen antes de practicar. Si resuelve el primero sin pista, el juego busca algo más difícil. Si necesita ayuda, busca algo más sencillo. La práctica normal sigue disponible en **Leer** y **Esconder**.
 
 - **Lectura**. Dale tiempo de decir la palabra antes de tocar la flecha. La flecha muestra los dibujos. Tocar las letras reproduce la respuesta y cuenta como ayuda.
 - **Matemáticas**. Cuenten las fresas y toquen la canasta. Pregunta cuántas se escondieron. Puede poner o quitar fresas del plato antes de confirmar con la palomita.
@@ -27,7 +34,7 @@ La estrella de **Sonidos → Reto** y **Contar → Reto** abre dos turnos. Empie
 
 **Nuevo** significa que esa pregunta no se había mostrado en este historial. Hay 12 palabras y 9 problemas reservados. Se presentan hasta dos nuevos por área al día. Volver al valle sin contestar deja la pregunta como vista. **Repaso** reutiliza preguntas vistas sin cambiar los resultados.
 
-**Un historial por navegador y dirección del juego.** Se guardan la fecha local, la pregunta, la primera elección, el uso de ayuda y una observación opcional. Todos los que usen ese perfil comparten los resultados. La Mac y el iPad llevan historiales separados. Si cambias de navegador, dirección de red o archivo, el historial puede cambiar. Usa el mismo para comparar días. Si el navegador bloquea el almacenamiento, los resultados nuevos solo duran en esa pestaña.
+**Un historial por navegador y dirección del juego.** En Reto se guardan la fecha local, la pregunta, la primera elección, el uso de ayuda y una observación opcional. Todos los que usen ese perfil comparten los resultados. La Mac y el iPad llevan historiales separados. Si cambias de navegador, dirección de red o archivo, el historial puede cambiar. Usa el mismo para comparar días. Si el navegador bloquea el almacenamiento, los resultados nuevos solo duran en esa pestaña.
 
 **Familias → Ver avances → Borrar avances** pide confirmación. Al borrar, incluso las preguntas vistas pueden volver a aparecer como nuevas.
 
@@ -76,9 +83,9 @@ Este proyecto deriva de [BlitzCount, versión 1.8.3](https://github.com/Korbinia
 
 - En **Reto**, el registro del primer intento adapta [AssessmentWrapper de Kolibri](https://github.com/learningequality/kolibri/blob/bc0ebd1d8d1d9310bc6e7a912893d163ea5d5eeb/kolibri/plugins/learn/frontend/views/AssessmentWrapper/index.vue#L397-L446), de Learning Equality y colaboradores ([MIT](https://github.com/learningequality/kolibri/blob/bc0ebd1d8d1d9310bc6e7a912893d163ea5d5eeb/LICENSE)). La selección de preguntas y las reglas para volver otro día son propias.
 - Las palabras de Reto se cotejaron con la [lista de español de Letterpress](https://github.com/lorenbrichter/Words/blob/f4976d6a6d34beb431dec8d4b443a138f4dc8bee/Words/es.txt), de Loren Brichter y colaboradores ([CC0](https://github.com/lorenbrichter/Words/blob/f4976d6a6d34beb431dec8d4b443a138f4dc8bee/LICENSE)). El juego conserva la ortografía con tildes.
-- Los 25 dibujos de Reto son de [OpenMoji](https://github.com/hfg-gmuend/openmoji/blob/122132b88b586f31f75e50794908a81c9718314e/data/openmoji.csv) y se incluyen sin cambios bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Consulta [autor y archivo de cada dibujo](docs/imagenes.csv).
+- Los 48 dibujos de Letras, Leer y Reto son de [OpenMoji](https://github.com/hfg-gmuend/openmoji/blob/122132b88b586f31f75e50794908a81c9718314e/data/openmoji.csv) y se incluyen sin cambios bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Consulta [autor y archivo de cada dibujo](docs/imagenes.csv).
 - Para **Leer** se adaptaron [la separación y unión de sílabas](https://github.com/XPRIZE/GLEXP-Team-onebillion/blob/4e590b8b5c418c87444da1b4605df2f768d24368/app/src/main/java/org/onebillion/onecourse/mainui/oc_lettersandsounds/OC_Segblend.java#L240-L329) y [la elección entre imágenes](https://github.com/XPRIZE/GLEXP-Team-onebillion/blob/4e590b8b5c418c87444da1b4605df2f768d24368/app/src/main/java/org/onebillion/onecourse/mainui/oc_lettersandsounds/OC_Sm3c.java#L25-L69) de onecourse, de alan (2016 y 2017), con [licencia Apache 2.0](assets/onecourse-LICENSE.txt). En esta versión web el niño pide la ayuda al tocar la palabra. La narración en español y los ejemplos son propios.
-- Las tarjetas toman las vocales del primer nivel en español de [GCompris](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/click_on_letter/resource/levels-es.json), de Bruno Coudoin ([CC0](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/REUSE.toml#L1468-L1471)). Se excluyó la Y para evitar la ambigüedad de su sonido.
+- Las tarjetas toman las vocales del primer nivel en español de [GCompris](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/click_on_letter/resource/levels-es.json), de Bruno Coudoin ([CC0](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/REUSE.toml#L1468-L1471)). Las tarjetas silenciosas excluyen la Y para evitar la ambigüedad de su sonido. El abecedario incluye la Y y adapta también los grupos de los niveles 6 y 12.
 - Para **Esconder** adaptamos [Basic Hiding](https://files.eric.ed.gov/fulltext/ED544376.pdf#page=29), de Frye y colaboradores (2013, dominio público), y [What’s Behind My Back?](https://im.kendallhunt.com/k5/teachers/kindergarten/unit-5/lesson-14/lesson.html), © 2021 Illustrative Mathematics ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Cambiamos las torres de diez cubos por grupos de tres a cinco fresas. Añadimos una canasta y una pista visual para la versión digital.
 - La [canasta de OpenMoji](https://github.com/hfg-gmuend/openmoji/blob/122132b88b586f31f75e50794908a81c9718314e/color/svg/1F9FA.svg), obra de [Tonia Reinhardt](https://github.com/hfg-gmuend/openmoji/blob/122132b88b586f31f75e50794908a81c9718314e/data/openmoji.csv#L3443) (2019), se incluye [sin cambios](assets/canasta.svg) bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). También aparece en la captura de Esconder.
 - La [mariposa de GCompris](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/memory-enumerate/resource/butterfly.svg) es obra de Timothée Giet (2023). Se incluye [sin cambios](assets/mariposa.svg) bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

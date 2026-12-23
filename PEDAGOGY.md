@@ -4,6 +4,20 @@
 
 The starting assumption is that the learner recognizes some initial sounds and can hand over five objects on request. Check both in play. A different starting point calls for a different amount of help.
 
+## From one sound to a sentence
+
+Start with the [15-minute family routine in Spanish](RUTINA.md). A shared story can be more complex than anything a child can read independently. Give the child the animal voices and keep the short printed tasks within reach.
+
+**Letters.** The [RAE spelling guide](https://www.rae.es/diccionario-estudiante/docs/ortografia.pdf) distinguishes the 27 letters from digraphs and describes sounds that vary with context. The alphabet shows both cases and one spoken example per letter. In *piña* and *taxi* the highlighted letter is inside the word. One example cannot cover every sound of C, G, R or X. The routine includes contrasts to try in context. The [Spanish pre-K guide from Aprendamos todos a leer](https://publications.iadb.org/publications/spanish/document/Aprendamos-todos-a-leer-Preescolar-Guia-para-el-docente-Primer-semestre-Transicion-Tomo-1.pdf#page=6) discusses manipulating sounds in spoken words. Our teaching order starts with M and vowels to make early blending possible. Its pace and order are design choices.
+
+**A later attempt.** [Letras](js/letters.js) uses one browser record per letter under `hyperspeed.letras.v1`. It holds the letter, the first and last local dates it appeared as a target, and the first choice on the latest answered later-day check. Opening a model counts as exposure. Start with **Con Pío** on a new date. After the first visit, the guide asks for a lowercase letter by name without a picture. It prefers previously missed or unchecked letters, oldest visit first. A first-choice match allows one new letter. Missing, taking a hint after the miss, or leaving the prompt keeps that letter in practice for the day. Tapping any tile still gives direct access. Once every letter has appeared, the checks continue. The stored choice changes only with another answered later-day check. The same family reset clears this record and Reto.
+
+A child can guess among three options. A day boundary can be a few minutes away. Other players, captions and assistive speech can supply clues. Use this result to choose what to practice. On paper, shuffle the letters, ask for the sound and listen to a new combination before giving help.
+
+**Blending and meaning.** With M and the vowels the speaker models the consonant, a vowel and the combined syllable. The underline follows the recording. Change just the vowel and ask for a second syllable among two printed choices. This is a listening task. To test decoding, show a new combination on paper and wait for the child to say it. The [IES foundational reading guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/21) connects letter sounds, word decoding and practice with connected text. It concerns English-language instruction. The Spanish examples, lengths and thresholds here need their own evaluation.
+
+After the three word pairs, [Leer](js/sentence.js) reverses the roles of the same animals in *El oso mira al pato* and *El pato mira al oso*. It asks who looks or who is seen, independently of picture placement. The first view offers print alone and optional spoken help. Have the child act it out, switch the animals, and read it again. Two familiar sentences can be solved by position. For a stronger check, use the four-line story in the routine. No syllable or sentence practice enters the Reto results.
+
 ## How to check transfer in Reto
 
 **One question to settle.** Can the child use a familiar strategy when the print or the quantities change? Start with the star before practice. Leave the first response alone. On another day, use the same browser and address and try a fresh item before any coaching. A day is a local calendar date, so a new date alone cannot establish a full night or a 24-hour interval.
@@ -87,7 +101,7 @@ The part we can implement is a small feedback cycle.
 1. **Elicit a choice.** The game asks for a plate or a sound match without giving the answer. Both the order of spoken alternatives and the order of their pictures can reverse together.
 2. **Give information about the error.** A too-small plate prompts a search for more. A too-large plate prompts a search for fewer. A missed sound prompts a slower example. The same question remains available.
 3. **Ask a nearby question.** Change one condition and remove the clue. A successful retry may be elimination or memory. The second five-chick scene and the harder *mano* pair provide fresh contrasts.
-4. **Check later.** A parent can try the new task below. Only Reto keeps first attempts locally and selects the next challenge. The program cannot observe reasoning or establish mastery. A fixed hint cannot tell whether the problem was vocabulary, hearing, counting or mouse control.
+4. **Check later.** A parent can try the new task below. Letras and Reto keep separate local records. The program cannot observe reasoning or establish mastery. A fixed hint cannot tell whether the problem was vocabulary, hearing, counting or mouse control.
 
 ## Reading begins with a distinction the screen can hide
 
@@ -101,7 +115,7 @@ The design draws on [IES, Preparing Young Children for School, recommendation 6]
 
 ### Can the child use the end of a word?
 
-Choose **Sonidos → Leer**. Each round draws one printed word from a pair and separately shuffles the pictures. *Luna* and *lupa* differ by one consonant. *Mano* and *mapa*, then *pato* and *pala*, share a first syllable but differ in the second. Give the child a chance to choose before offering sound. If they tap the word, the print separates, each part is spoken and underlined, then the print rejoins. A wrong attempt keeps the pictures in place. The narrator names the whole word only after a match.
+Choose **Lectura → Leer**. Each round draws one printed word from a pair and separately shuffles the pictures. *Luna* and *lupa* differ by one consonant. *Mano* and *mapa*, then *pato* and *pala*, share a first syllable but differ in the second. Give the child a chance to choose before offering sound. If they tap the word, the print separates, each part is spoken and underlined, then the print rejoins. A wrong attempt keeps the pictures in place. The narrator names the whole word only after a match.
 
 Note whether the first choice came before or after hearing the parts. Both are useful, but listening and blending aloud is a different task from decoding print. A screen reader can vocalize the label, which also counts as help. All six pictures are familiar from the listening activity. A correct selection could still be a guess or recognition of the whole shape.
 
