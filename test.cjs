@@ -212,7 +212,8 @@ test('iPad touch edition, portrait and landscape', async t => {
   await page.context().setOffline(true);
   const tap = name => page.getByRole('button', { name, exact: true }).tap();
   const exit = () => tap('Volver al valle');
-  for (const [width, height] of [[768, 1024], [1024, 768]]) {
+  const sizes = [[768, 1024], [1024, 768]];
+  for (const [visit, [width, height]] of sizes.entries()) {
     await page.setViewportSize({width, height});
     await tap('Escucha a Pío');
     await page.waitForFunction(() => voice.currentTime > 0 && !voice.paused);
@@ -255,9 +256,15 @@ test('iPad touch edition, portrait and landscape', async t => {
     await exit();
     await tap('Contar');
     await tap('Esconder');
-    for (const answer of ['2 fresas', '1 fresa', '3 fresas']) {
+    const problems = visit === 0 ? [[3, 1, 2], [3, 2, 1], [5, 2, 3]] : [[5, 2, 3], [5, 3, 2], [4, 3, 1]];
+    for (const [total, visible, hidden] of problems) {
+      assert.equal(await page.locator('.collection .art').count(), total);
       await tap('Esconder fresas');
-      await tap(answer);
+      assert.equal(await page.evaluate(() => message), {3: 'ocultas-tres', 4: 'ocultas-cuatro', 5: 'ocultas-cinco'}[total]);
+      assert.equal(await page.locator('.collection .art').count(), visible);
+      await tap(hidden === 1 ? '1 fresa' : hidden + ' fresas');
+      assert.equal(await page.evaluate(() => message), 'suma' + visible + hidden);
+      assert.equal(await page.locator('h1').innerText(), visible + ' + ' + hidden + ' = ' + total);
       await tap('Seguir');
     }
     assert.equal(await page.evaluate(() => message), 'fin-esconder');

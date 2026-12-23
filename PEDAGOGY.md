@@ -29,9 +29,11 @@ In **Contar → Esconder**, wait for the child to count the full set and tap the
 - **Three total, two outside.** Keep the total fixed and exchange the two parts. Ask «¿Ahora hay más o menos adentro? ¿Cómo lo sabes?» A child who says there are two inside again might be repeating the last answer.
 - **Five total, two outside.** The visible set stays the same. If the child predicts a different hidden part, ask what changed. The useful comparison is between the last two turns.
 
-**Check away from the game.** Tomorrow draw four stars. Cover three with paper. Ask «¿Cuántas tapé?» before lifting the paper. Then give the child the paper and trade roles. Ask them to explain how to check your guess. The four-star example changes both the materials and the total. If they forget how many there were, show the whole set again and treat the next try as supported.
+**On a second visit in the same tab**, the totals are five, five and four. The visible parts are two, three and three. This reverses the last comparison. «Si ves las mismas tres, pero antes había cinco y ahora cuatro, ¿qué cambió en la canasta?» Completing a set switches to the other one. Reloading starts fresh. There is no individual tracking, and repeated play can still reward memory.
 
-This activity adapts Frye et al., [Basic Hiding and its extension, printed pp. 16 and 23](https://files.eric.ed.gov/fulltext/ED544376.pdf#page=29), and [What’s Behind My Back?, stage 2](https://im.kendallhunt.com/k5/teachers/kindergarten/unit-5/lesson-14/lesson.html), © 2021 Illustrative Mathematics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Our version replaces the ten-cube tower with three or five berries, a child-controlled reveal and an optional counting aid. The particular progression is a design choice to test.
+**Check away from the game.** Tomorrow draw four stars. Cover three with paper. Ask «¿Cuántas tapé?» before lifting the paper. Then give the child the paper and trade roles. Ask them to explain how to check your guess. This reverses the four-berry problem. Now one is visible and three are hidden. If they forget how many there were, show the whole set again and treat the next try as supported.
+
+This activity adapts Frye et al., [Basic Hiding and its extension, printed pp. 16 and 23](https://files.eric.ed.gov/fulltext/ED544376.pdf#page=29), and [What’s Behind My Back?, stage 2](https://im.kendallhunt.com/k5/teachers/kindergarten/unit-5/lesson-14/lesson.html), © 2021 Illustrative Mathematics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Our version replaces the ten-cube tower with three to five berries, a child-controlled reveal and an optional counting aid. The particular progression is a design choice to test.
 
 ## One puzzle, two different claims
 

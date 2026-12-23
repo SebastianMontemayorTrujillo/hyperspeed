@@ -280,10 +280,15 @@ function fruitPlates(order) {
 }
 
 // Hold the total fixed first, then hold the visible part fixed.
-const baskets = [[3, 1, 'grupo-tres'], [3, 2, 'otra-tres'], [5, 2, 'grupo-cinco']];
+const basketSets = [
+  [[3, 1, 'grupo-tres'], [3, 2, 'otra-tres'], [5, 2, 'grupo-cinco']],
+  [[5, 2, 'grupo-cinco'], [5, 3, 'otra-cinco'], [4, 3, 'grupo-cuatro']]
+];
+let basketSet = 0;
 
 function hideBerries(i, plates) {
-  const [total, outside, prompt] = baskets[i];
+  const rounds = basketSets[basketSet];
+  const [total, outside, prompt] = rounds[i];
   const hidden = total - outside;
   const fruit = art('berry');
   show('Cuenta las fresas', `
@@ -296,7 +301,7 @@ function hideBerries(i, plates) {
         <div class="collection" role="img" aria-label="${berryLabel(outside)} afuera">${fruit.repeat(outside)}</div>
         ${art('basket')}
       </div>` + fruitPlates(plates));
-    say(total === 3 ? 'ocultas-tres' : 'ocultas-cinco');
+    say({3: 'ocultas-tres', 4: 'ocultas-cuatro', 5: 'ocultas-cinco'}[total]);
     stage.querySelectorAll('.plates button').forEach((button, j) => {
       button.onclick = () => {
         if (plates[j] !== hidden) {
@@ -309,7 +314,11 @@ function hideBerries(i, plates) {
           <div class="collection" role="img" aria-label="${berryLabel(outside)} afuera y ${berryLabel(hidden)} adentro">
             ${fruit.repeat(outside)}<span class="inside">${fruit.repeat(hidden)}</span>
           </div>`);
-        next('suma' + outside + hidden, () => i + 1 < baskets.length ? hideBerries(i + 1, plates) : finish('fin-esconder'));
+        next('suma' + outside + hidden, () => {
+          if (i + 1 < rounds.length) return hideBerries(i + 1, plates);
+          basketSet = (basketSet + 1) % basketSets.length;
+          finish('fin-esconder');
+        });
       };
     });
   };
