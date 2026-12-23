@@ -1,0 +1,107 @@
+# What would count as learning in El valle de Pío?
+
+**A field guide for families, teachers and contributors.** The two priorities are hearing how a spoken word maps to print and explaining how a set of objects can be shared. Drawing and device use give a child more ways to show what they know. The child can point, move things or speak in Spanish. An adult can read this guide.
+
+The starting assumption is that the learner recognizes some initial sounds and can hand over five objects on request. Check both in play. A different starting point calls for a different amount of help.
+
+## A five-minute visit
+
+1. **Before play**, ask the child to name the pictures or objects. Agree on the words you will use. A child who calls the table *escritorio* has a perfectly good reason to miss a question about *mesa*.
+2. **Pick one story.** Tapping Pío repeats the menu. Within an activity the speaker repeats the current prompt. Keep the volume comfortable. Stop as soon as the child wants to stop.
+3. **Protect the first attempt.** Ask once and wait. Keep your eyes and hands away from the answer. If the child requests help, offer a single clue. A demonstration can count as an explanation.
+4. **Change the materials.** Try the same relationship with paper or toys, with no screen in sight. On another day, try a fresh version before opening the game. Leave the answer diagram below out of view.
+
+A solo round is practice. Reserve the short time with a parent for the surprising parts. «¿Cómo lo supiste?» and «¿Me enseñas otra forma?» are often more informative than a second round.
+
+## One puzzle, two different claims
+
+Three chicks have three strawberries. One child might count both collections and say the food is enough. Another might point to a hungry chick and say it is not fair. **Both are right.** There is enough food in total, and one chick still has nothing.
+
+![Two, one and zero strawberries become one each by moving a single strawberry. The two totals remain three.](docs/reparto.svg)
+
+Try it with three toys and three paper strawberries. Start with two at one toy, one at a second and none at the third. Vary which toy is hungry. Ask «¿Puedes hacer que a todos les toque una moviendo una sola fresa?»
+
+- **First proof.** Pair each fruit with its owner. Any unpaired toy shows the job is unfinished.
+- **Second proof.** There are exactly three fruits. Giving one away changes who holds it, while keeping the total fixed. The toy with two can give one and still have one. The toy with one cannot.
+- **Why one move is the minimum.** Leaving everything in place leaves one toy hungry. The proposed move fixes it. Zero fails and one works. Let the child show this before offering the words.
+- **A counterexample.** Quietly put one fruit away. Now can moving fruit alone work? If the child fetches a fourth object, ask which rule they changed. Celebrate noticing that the new problem requires a different action.
+
+### How the mathematical traditions enter this puzzle
+
+**Moscow math circles.** Alexander Zvonkin’s [preschool circle diary, figure 5](https://math.ru/lib/files/pdf/zv-book.pdf#page=21) describes the difficulty of using a visible collection to infer the size of a hidden partner collection. His [English book](https://books.google.com/books?id=iTN-AwAAQBAJ) is a practitioner’s account. Try pairing four stuffed animals with four drawn beds, hiding just the animals and spreading the beds apart. «¿Cuántos animales están dormidos? ¿Cómo lo sabes?» Recover the pairing if the child wants to check.
+
+[Konstantinov and Skopenkov’s Moscow circle](https://mccme.ru/circles/oim/oimpeng.pdf#page=1) discussed individual solutions and offered hints to teenagers. The preschool version borrows the conversation. The adult asks for a construction and tries to find a counterexample. Timing, rankings and formal proof notation play no part.
+
+**Chinese teaching through variation, 变式.** [Xu’s account of mathematical variation](https://teaching.math.rs/vol/tm2123.pdf#page=1) motivates a controlled change. In the two consecutive five-chick scenes the plates keep the same positions and quantities. Only one chick’s starting allocation changes. The right answer changes from five to four. Ask what changed before asking for the number. [China’s early childhood guide, mathematics goal 2](https://zyk.bjhd.gov.cn/jbdt/auto4489_51785/zdly/bzxzf_59592/202107/t20210701_4471755_hd.shtml) provides the age-relevant precedent for pairing, rearranging and reasoning about missing objects.
+
+**Chinese Olympiad problem solving.** [Xiong and He, sections 3.1–3.2 and 4](https://www.mathunion.org/fileadmin/ICMI/Conferences/ICME/ICME%2014/Proceedings/Invited%20Lecturers/IL%20%23Xiong%20Bin.pdf#page=20) discuss transferring methods and looking for another solution. They also caution against premature competition. Here the child can reason by matching or by counting and repairing. Change the story from snacks to beds and see which method travels. These are our adaptations. No national team curriculum has been validated for this game.
+
+## What Bloom’s two sigma means here
+
+[Benjamin Bloom’s 1984 paper](https://web.mit.edu/5.95/readings/bloom-two-sigma.pdf#page=2) describes comparisons among conventional instruction, classroom mastery learning and tutoring with formative checks and corrections. In the reported comparison the average tutored student scored about two control-group standard deviations above the conventional group on an achievement test. The unit is a difference between group means scaled by a test-score spread. It says nothing about an individual child’s IQ or learning twice as fast.
+
+The comparison is a reason to examine *what tutors do*. For scale, the [published 2024 meta-analysis by Nickow, Oreopoulos and Quan](https://eric.ed.gov/?id=EJ1406037) reports a pooled effect of 0.288 standard deviations for tutoring field experiments across varied contexts. The studies have different populations and designs. Neither number predicts an effect for software.
+
+The part we can implement is a small feedback cycle.
+
+1. **Elicit a choice.** The game asks for a plate or a sound match without giving the answer. Both the order of spoken alternatives and the order of their pictures can reverse together.
+2. **Give information about the error.** A too-small plate prompts a search for more. A too-large plate prompts a search for fewer. A missed sound prompts a slower example. The same question remains available.
+3. **Ask a nearby question.** Change one condition and remove the clue. A successful retry may be elimination or memory. The second five-chick scene and the harder *mano* pair provide fresh contrasts.
+4. **Check later.** A parent can try the new task below. The program does not see the child’s reasoning, estimate mastery, retain attempts or choose a personalized curriculum. A fixed hint cannot tell whether the problem was vocabulary, hearing, counting or mouse control.
+
+## Reading begins with a distinction the screen can hide
+
+Say *mano*, *mapa*, *mesa*. **MA** is the initial syllable of the first two. **/m/** is the consonant sound all three share. **M** is its written letter, called *eme*. Hearing the first sound is a useful starting point. Hearing the syllable, recognizing the letter and reading a new word are separate achievements.
+
+1. In *pato* versus *pala* and *luna* versus *lupa*, the child listens and selects a picture. Only after the choice does the game underline the common syllable in print.
+2. The *mano* task first offers *mapa* and *pato*. A child can get it right using the first consonant alone. Replacing *pato* with *mesa* makes that shortcut fail. If the child chooses *mesa*, acknowledge the shared sound. «Sí, las dos empiezan con mmm. Ahora escucha la vocal. Ma, me. ¿Cuál empieza con ma?»
+3. The child hears *mesa* and sees M and P. The first prompt withholds the letter name. The hint reveals it. Success here shows recognition under a two-choice prompt. It cannot establish independent decoding.
+
+The design draws on [IES, Preparing Young Children for School, recommendation 6](https://ies.ed.gov/ncee/WWC/PracticeGuide/30) and [Rosemberg and Stein, Guía 3, pp. 31–34](https://www.unicef.org/argentina/media/716/file/Juegos%20con%20palabras%20y%20conceptos%20para%20promover%20el%20aprendizaje%20del%20vocabulario.pdf#page=32). The guide concerns early instruction. The particular drawings and recordings still need testing with local speakers. [A discussion of ambiguous picture labels](https://www.losandes.com.ar/por-las-redes/un-dolor-de-cabeza-el-ejercicio-para-ninos-de-5-anos-que-nadie-logro-resolver-y-se-volvio-viral) suggests a useful failure check.
+
+**Paper bridge.** Write M and A on separate sheets. Model a sustained /m/ flowing into /a/. Slide the sheets together. Replace A with a vowel the child already knows. Let them blend without seeing a picture. If the vowel is unfamiliar, teach it separately first. When ready, two MA cards let the child try *MAMÁ* with the accent added to the second A. Because this word is highly familiar, check another combination before claiming the child can decode new print.
+
+## What to look for tomorrow
+
+Choose one check. Keep it playful. A repeat in a different position helps rule out pointing to the same side. A single success is weak evidence, especially with two options.
+
+### Sounds and letters
+
+Say «¿Cuál empieza con la misma sílaba que *mono*, *moto* o *mano*?» Then show M and P on paper in exchanged positions. Ask for the first letter of *música*. The correct picture or spoken choice is *moto*. The letter is M. If the child gives M for both words but struggles with *mo*, return to a slow vowel contrast. If the child can name the letter but cannot make its sound, model the sound.
+
+### Quantity and sharing
+
+Put four toys at a table. Give one a paper cup. Ask «¿Cuántos vasos faltan para que cada quien tenga uno?» Let the child obtain exactly three and check by pairing. If they bring four, move the toy that already has a cup slightly aside. Then try a new arrangement without that hint. The [IES early math guide](https://ies.ed.gov/ncee/WWC/PracticeGuide/18) supports building from small quantities and using objects.
+
+**A second context from an open book.** Read these two lines aloud from [*Contando animales*](https://github.com/global-asp/global-asp/blob/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/es/0327_contando-animales.md).
+
+> Un elefante va a beber agua.
+>
+> Dos jirafas van a beber agua.
+
+Put one drawing of an elephant and two of giraffes on the table. Place one paper cup by the elephant. «¿Cuántos vasos más faltan? ¿Qué pasaría si el elefante se va con su vaso?» Two remain to be supplied in both cases. This is harder because the number of animals changes while the need stays constant.
+
+The two sentences are unchanged excerpts by Zanele Buthelezi, Thembani Dladla and Clare Verbeek, translated into Spanish by Espen Stranger-Johannessen. The [item license](https://github.com/global-asp/global-asp/blob/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/es/README.md#L46) is [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The cup question is new. No book artwork or recording is included.
+
+### Drawing and device use
+
+Invite the child to draw a way out of Pío’s house. Ask someone else to trace it without coaching. Move the door. Does the child revise just the part that needs changing? A line, gap or gesture can communicate a route. Neatness is irrelevant. [Cambridge NRICH’s mapping activity](https://nrich.maths.org/eyfs-activities/mapping) motivates using a drawing to communicate a spatial relationship.
+
+On the laptop, separate finding Pío, moving the pointer, clicking, dragging and locating a key. A successful tap on a tablet establishes none of the mouse skills. In a new setting ask the child to select a color, draw one short line and undo it. If they can point to a target but miss with the cursor, model the motor action once. [Queensland’s early-learning guidance](https://earlychildhood.qld.gov.au/early-years/early-learning-at-home/read-and-count/learning-about-technology) describes modeling these operations.
+
+**Finger, stylus or paper?** Start with a finger for selecting pictures and making a broad path. Offer an Apple Pencil if the finger covers a corner or doorway. Repeat the same shape on paper with a crayon. Ask which tool made it easiest to put a line where the child wanted it. Compare the drawings by asking someone to follow the path.
+
+A [shape-copying experiment with 73 children aged two to five](https://pubmed.ncbi.nlm.nih.gov/31697094/) found that finger drawing narrowed age differences in whether shapes could be identified. A [seven-week study of 147 kindergarteners](https://pubmed.ncbi.nlm.nih.gov/32038412/) compared handwriting on paper, stylus input and typing. Outcomes varied by task. Neither study establishes a universally better tool or specifically evaluates this Apple Pencil activity. The tablet edition substitutes tapping for keyboard practice, so check the physical key separately on a laptop.
+
+## How to judge the design
+
+- **Start with what was already possible.** Before introducing a lesson, try a comparable problem once without hints. If the child already succeeds, this lesson can be practice. Improvement cannot be inferred from that success.
+- **Record only what helps the next decision.** If the family wants a note, keep it on paper with the first action, any clue, and what happened on the fresh problem. Distinguish an independent response, a response after a cue, an adult model and a skipped turn. Do not upload recordings or identify a child in a repo.
+- **Look for disconfirming observations.** If screen success disappears with new objects, investigate picture familiarity, repeated answer position and adult cues. If a child solves the paper problem while missing the screen version, inspect the controls and audio before changing the lesson.
+- **Keep claims proportional.** Two fresh successes on different days with a visible strategy are a practical reason to try a harder variation. This is a family decision rule without a validated cutoff. Demonstrating product efficacy would require separate consent, a comparison condition, predetermined outcomes, and independent assessment across learners. A child’s play session cannot answer that question.
+
+## What a reviewer can reproduce
+
+The [spoken script](voz/guion.csv), [lesson logic](js/app.js), [SVG pictures](assets/words.svg), [drawing tool](js/drawing.js), [browser tests](test.cjs) and [source register](docs/sources.csv) expose the design choices. The automated checks can establish whether the correct alternative is reachable, the narration matches the order, and retries behave as intended. They cannot establish that a child heard the distinction.
+
+The short adventure structure draws on [Infinilearn’s use of academic problems to advance a story](https://www.infinilearn.com/). The local game uses its own chick characters and pictures. The [Apple accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) informs large targets, visible focus, optional captions, reduced motion and a click alternative to dragging. Each activity ends with a physical invitation. Whether this displaces passive screen time is a separate family observation.
