@@ -27,7 +27,8 @@ def build():
                  "assets/onecourse-LICENSE.txt"):
         html = html.replace("{{" + name + "}}", read(name))
     html = html.replace("{{font}}", data(ROOT / "assets/fredoka.woff2"))
-    html = html.replace("{{mariposa}}", data(ROOT / "assets/mariposa.svg"))
+    for picture in ("mariposa", "canasta"):
+        html = html.replace("{{" + picture + "}}", data(ROOT / "assets" / (picture + ".svg")))
     for tablet, filename in [(False, "hyperspeed.html"), (True, "ipad/index.html")]:
         keys = {key: key for key in lines if not key.endswith("-ipad")}
         if tablet:

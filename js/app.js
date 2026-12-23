@@ -112,7 +112,7 @@ function valley() {
       <button>${art('computer')}Compu</button>
     </div>`);
   stage.querySelector('.hero').onclick = () => say('bienvenida');
-  const start = [soundsMenu, () => count(0), drawGame, computer];
+  const start = [soundsMenu, countMenu, drawGame, computer];
   stage.querySelectorAll('.adventures button').forEach((button, i) => {
     button.onclick = () => {
       home.hidden = false;
@@ -133,6 +133,7 @@ function next(id, action) {
 
 function finish(id) {
   const [title, caption] = {
+    'fin-esconder': ['¡Encontraste las fresas!', 'Dibuja cuatro estrellas. Tapa algunas con tu mano. ¿Cuántas escondiste?'],
     'fin-leer': ['¡Descubriste las palabras!', 'Dibuja una luna. ¿Cómo cambiarías LUNA para que diga LUPA?'],
     'fin-sonidos': ['¡Todos en el nido!', 'Busca algo que empiece como mano.'],
     'fin': ['¡Todos merendaron!', 'Dibuja animales y reparte frutas de papel. ¿Y si llega uno más?'],
@@ -262,6 +263,58 @@ function shuffle(array) {
   return copy;
 }
 
+function countMenu() {
+  choose('¿Jugamos con las fresas?', 'elige-numeros',
+    [art('berry'), 'Repartir', () => count(0)],
+    [art('basket'), 'Esconder', () => hideBerries(0, shuffle([1, 2, 3]))]);
+}
+
+function berryLabel(n) {
+  return n === 1 ? '1 fresa' : n + ' fresas';
+}
+
+function fruitPlates(order) {
+  return '<div class="row plates">' + order.map(n =>
+    `<button aria-label="${berryLabel(n)}">${renderFruitDiceGrid(n)}</button>`
+  ).join('') + '</div><div role="status" class="hint"></div>';
+}
+
+// Hold the total fixed first, then hold the visible part fixed.
+const baskets = [[3, 1, 'grupo-tres'], [3, 2, 'otra-tres'], [5, 2, 'grupo-cinco']];
+
+function hideBerries(i, plates) {
+  const [total, outside, prompt] = baskets[i];
+  const hidden = total - outside;
+  const fruit = art('berry');
+  show('Cuenta las fresas', `
+    <div class="collection" role="img" aria-label="${berryLabel(total)}">${fruit.repeat(total)}</div>
+    <button class="basket" aria-label="Esconder fresas">${art('basket')}${art('arrow')}</button>`);
+  say(prompt);
+  stage.querySelector('.basket').onclick = () => {
+    show('¿Cuántas se escondieron?', `
+      <div class="row picnic">
+        <div class="collection" role="img" aria-label="${berryLabel(outside)} afuera">${fruit.repeat(outside)}</div>
+        ${art('basket')}
+      </div>` + fruitPlates(plates));
+    say(total === 3 ? 'ocultas-tres' : 'ocultas-cinco');
+    stage.querySelectorAll('.plates button').forEach((button, j) => {
+      button.onclick = () => {
+        if (plates[j] !== hidden) {
+          const row = stage.querySelector('.collection');
+          row.innerHTML = fruit.repeat(outside) + '<span class="empty"></span>'.repeat(hidden);
+          row.setAttribute('aria-label', total + ' lugares con ' + berryLabel(outside));
+          return hint('pista-ocultas', 'Cuenta los lugares vacíos.');
+        }
+        show(`${outside} + ${hidden} = ${total}`, `
+          <div class="collection" role="img" aria-label="${berryLabel(outside)} afuera y ${berryLabel(hidden)} adentro">
+            ${fruit.repeat(outside)}<span class="inside">${fruit.repeat(hidden)}</span>
+          </div>`);
+        next('suma' + outside + hidden, () => i + 1 < baskets.length ? hideBerries(i + 1, plates) : finish('fin-esconder'));
+      };
+    });
+  };
+}
+
 const snacks = [[3, 0, 'inicio', 'tres'], [5, 0, 'cinco', 'todos'], [5, 1, 'faltan', 'cuatro']];
 
 function count(i, order = shuffle([3, 4, 5])) {
@@ -270,11 +323,7 @@ function count(i, order = shuffle([3, 4, 5])) {
   const plates = i === 0 ? shuffle([2, 3, 4]) : order;
   const birds = n => `<div class="row birds" role="img" aria-label="${total} pollitos, ${n} con fresa">
     ${bird(1).repeat(n)}${bird(0).repeat(total - n)}</div>`;
-  show(fed ? 'Uno ya tiene fresa. ¿Cuántas faltan?' : 'Una fresa para cada pollito', birds(fed) + `
-    <div class="row plates">
-      ${plates.map(n => `<button aria-label="${n} fresas">${renderFruitDiceGrid(n)}</button>`).join('')}
-    </div>
-    <div role="status" class="hint"></div>`);
+  show(fed ? 'Uno ya tiene fresa. ¿Cuántas faltan?' : 'Una fresa para cada pollito', birds(fed) + fruitPlates(plates));
   stage.querySelectorAll('.plates button').forEach((btn, index) => {
     btn.onclick = () => {
       const chosen = plates[index];

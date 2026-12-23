@@ -52,6 +52,10 @@
       <path fill="none" stroke="#b75c42" stroke-width="4" d="M53 87Q72 92 77 112M87 84Q102 78 113 86"/>
     </symbol>
 
+    <symbol id="basket" viewBox="6 6 60 60">
+      <image x="0" y="0" width="72" height="72" href="data:image/svg+xml;base64,{{canasta}}"/>
+    </symbol>
+
     <symbol id="mariposa" viewBox="0 0 64 64">
       <image width="64" height="64" href="data:image/svg+xml;base64,{{mariposa}}"/>
     </symbol>

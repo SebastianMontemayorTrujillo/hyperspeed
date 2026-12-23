@@ -21,6 +21,18 @@ On the second card, if both sounds are familiar, slide a finger from M to I and 
 
 On the last card, ask the child to take one of three strawberries away by tapping it. Ask «¿Cuántas quedan?» and watch how they find out. Counting the visible berries is a valid strategy. To see if they can anticipate the result, start another day with four real objects. Ask how many will remain **before** moving one, then let the child check.
 
+## Predict a missing part before counting it
+
+In **Contar → Esconder**, wait for the child to count the full set and tap the basket. Some berries disappear. The three plates stay in the same places for that visit. A child can point, tap or use the keyboard without reading numerals. The first attempt shows no empty spaces. After an error, an outline marks each unfilled place. Picking the right plate then demonstrates counting with help. On success, a gold border groups the hidden fruit beside the visible fruit and the narrator describes the sum.
+
+- **Three total, one outside.** «Había tres y ves una. ¿Cuántas están en la canasta?» Watch for a child who chooses one by copying the visible set. Repeat the question before offering help.
+- **Three total, two outside.** Keep the total fixed and exchange the two parts. Ask «¿Ahora hay más o menos adentro? ¿Cómo lo sabes?» A child who says there are two inside again might be repeating the last answer.
+- **Five total, two outside.** The visible set stays the same. If the child predicts a different hidden part, ask what changed. The useful comparison is between the last two turns.
+
+**Check away from the game.** Tomorrow draw four stars. Cover three with paper. Ask «¿Cuántas tapé?» before lifting the paper. Then give the child the paper and trade roles. Ask them to explain how to check your guess. The four-star example changes both the materials and the total. If they forget how many there were, show the whole set again and treat the next try as supported.
+
+This activity adapts Frye et al., [Basic Hiding and its extension, printed pp. 16 and 23](https://files.eric.ed.gov/fulltext/ED544376.pdf#page=29), and [What’s Behind My Back?, stage 2](https://im.kendallhunt.com/k5/teachers/kindergarten/unit-5/lesson-14/lesson.html), © 2021 Illustrative Mathematics, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Our version replaces the ten-cube tower with three or five berries, a child-controlled reveal and an optional counting aid. The particular progression is a design choice to test.
+
 ## One puzzle, two different claims
 
 Three chicks have three strawberries. One child might count both collections and say the food is enough. Another might point to a hungry chick and say it is not fair. **Both are right.** There is enough food in total, and one chick still has nothing.

@@ -120,6 +120,35 @@ test('four offline adventures, hints, audio and keyboard', async t => {
   await click('Cerrar guía');
   await exit();
   await click('Contar');
+  await click('Esconder');
+  let layout;
+  for (const [total, visible, hidden] of [[3, 1, 2], [3, 2, 1], [5, 2, 3]]) {
+    assert.equal(await page.locator('.collection .art').count(), total);
+    assert.equal(await page.locator('.plates').count(), 0);
+    await click('Esconder fresas');
+    await check(total === 3 ? 'ocultas-tres' : 'ocultas-cinco');
+    const plates = page.locator('.plates button');
+    const order = await plates.evaluateAll(buttons => buttons.map(b => b.ariaLabel));
+    layout ??= order;
+    assert.deepEqual(order, layout);
+    assert.equal(await page.locator('.collection .art').count(), visible);
+    assert.equal(await page.locator('.empty').count(), 0);
+    await click(visible === 1 ? '1 fresa' : '2 fresas');
+    await check('pista-ocultas');
+    assert.equal(await page.locator('.empty').count(), hidden);
+    assert.equal(await page.locator('.collection').getAttribute('aria-label'),
+      total + ' lugares con ' + (visible === 1 ? '1 fresa' : '2 fresas'));
+    await click(hidden === 1 ? '1 fresa' : hidden + ' fresas');
+    await check('suma' + visible + hidden);
+    assert.equal(await page.locator('.collection .art').count(), total);
+    assert.equal(await page.locator('.inside .art').count(), hidden);
+    assert.equal(await page.locator('h1').innerText(), visible + ' + ' + hidden + ' = ' + total);
+    await click('Seguir');
+  }
+  await check('fin-esconder');
+  await exit();
+  await click('Contar');
+  await click('Repartir');
   await click('2 fresas');
   await check('pocas');
   await click('4 fresas');
@@ -225,6 +254,16 @@ test('iPad touch edition, portrait and landscape', async t => {
     assert.equal(await page.evaluate(() => message), 'fin-leer');
     await exit();
     await tap('Contar');
+    await tap('Esconder');
+    for (const answer of ['2 fresas', '1 fresa', '3 fresas']) {
+      await tap('Esconder fresas');
+      await tap(answer);
+      await tap('Seguir');
+    }
+    assert.equal(await page.evaluate(() => message), 'fin-esconder');
+    await exit();
+    await tap('Contar');
+    await tap('Repartir');
     for (const n of [3, 5, 4]) {
       await tap(n + ' fresas');
       await tap('Seguir');

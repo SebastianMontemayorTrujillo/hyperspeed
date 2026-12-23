@@ -67,3 +67,14 @@ lee-mano,¡Aquí dice mano! Toca la flecha.
 lee-mapa,¡Aquí dice mapa! Toca la flecha.
 lee-pato,¡Aquí dice pato! Toca la flecha.
 lee-pala,¡Aquí dice pala! Toca la flecha.
+elige-numeros,Toca la fresa para repartir. O toca la canasta para jugar a las escondidas.
+grupo-tres,"Hay tres fresas. Cuéntalas. Cuando estés listo, toca la canasta para esconder algunas."
+otra-tres,"Otra vez son tres fresas. Ahora vamos a esconder una cantidad diferente. Toca la canasta."
+grupo-cinco,¡Ahora son cinco fresas! Cuéntalas y toca la canasta.
+ocultas-tres,"Eran tres. ¿Cuántas se escondieron en la canasta? Elige el plato que tiene esa cantidad."
+ocultas-cinco,"Eran cinco. ¿Cuántas se escondieron en la canasta? Elige el plato."
+pista-ocultas,Hay un lugar para cada fresa. Cuenta los lugares vacíos y busca ese plato.
+suma12,"Una afuera y dos adentro. Una y dos son tres. Toca la flecha."
+suma21,"Dos afuera y una adentro. Dos y una también son tres. Toca la flecha."
+suma23,"Dos afuera y tres adentro. Dos y tres son cinco. Toca la flecha."
+fin-esconder,"¡Encontraste las fresas! Ahora juega sin pantalla. Dibuja cuatro estrellas. Tapa algunas con tu mano. ¿Cuántas escondiste?"
