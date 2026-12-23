@@ -48,6 +48,7 @@ const cards = document.querySelector('#cards');
 const instructions = document.querySelector('#instructions');
 guide.onclose = () => {
   cards.hidden = true;
+  report.hidden = true;
   instructions.hidden = false;
   focusSpace();
 };
@@ -97,6 +98,7 @@ function show(title, content) {
 }
 
 function valley() {
+  mode.hidden = true;
   stopParts();
   voice.pause();
   message = 'bienvenida';
@@ -133,6 +135,7 @@ function next(id, action) {
 
 function finish(id) {
   const [title, caption] = {
+    'reto-listo': ['¡Terminamos por hoy!', 'Inventa un reto para alguien en casa.'],
     'fin-esconder': ['¡Encontraste las fresas!', 'Dibuja cuatro estrellas. Tapa algunas con tu mano. ¿Cuántas escondiste?'],
     'fin-leer': ['¡Descubriste las palabras!', 'Dibuja una luna. ¿Cómo cambiarías LUNA para que diga LUPA?'],
     'fin-sonidos': ['¡Todos en el nido!', 'Busca algo que empiece como mano.'],
@@ -156,18 +159,17 @@ function hint(id, text) {
   say(id);
 }
 
-function choose(title, clip, first, second) {
+function choose(title, clip, area, first, second) {
+  const routes = [first, second, [challengeArt("estrella"), "Reto", () => challenge(area)]];
   show(title, '<div class="row adventures routes">' +
-    [first, second].map(([picture, name]) => '<button>' + picture + name + '</button>').join('') +
+    routes.map(([picture, name]) => '<button>' + picture + name + '</button>').join('') +
     '</div>');
-  const buttons = stage.querySelectorAll('button');
-  buttons[0].onclick = first[2];
-  buttons[1].onclick = second[2];
+  stage.querySelectorAll('button').forEach((button, i) => { button.onclick = routes[i][2]; });
   say(clip);
 }
 
 function soundsMenu() {
-  choose('¿Escuchamos o leemos?', 'elige-letras',
+  choose('¿Escuchamos o leemos?', 'elige-letras', 'read',
     [art('pato'), 'Escuchar', () => sounds(0)],
     ['<span class="letter-art" aria-hidden="true">MA</span>', 'Leer', () => readWord(0)]);
 }
@@ -264,7 +266,7 @@ function shuffle(array) {
 }
 
 function countMenu() {
-  choose('¿Jugamos con las fresas?', 'elige-numeros',
+  choose('¿Jugamos con las fresas?', 'elige-numeros', 'math',
     [art('berry'), 'Repartir', () => count(0)],
     [art('basket'), 'Esconder', () => hideBerries(0, shuffle([1, 2, 3]))]);
 }

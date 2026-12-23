@@ -1,0 +1,14 @@
+.collection.whole-set { --size:min(12vw,18svh,165px) }
+.berry-table .collection { --size:min(8.5vw,12svh,118px) }
+.berry-table > .art { width:min(21vw,18svh,180px); height:min(21vw,18svh,180px) }
+.answer-plate {
+  display:grid; place-items:center; width:min(58vw,32svh,340px); aspect-ratio:1;
+  border:clamp(4px,1vmin,10px) solid #fdfdff; border-radius:50%; background:#fffef7;
+  box-shadow:0 6px #98c7cd,0 12px 14px #3f59462e,inset 0 0 0 4px #74b7bf;
+}
+.berry-tools button { width:clamp(56px,min(22vw,11svh),112px) }
+.berry-tools .add { background:#ffdfca }
+.berry-tools button:disabled { opacity:.45; cursor:default }
+.subtitled .answer-plate { width:min(46vw,27svh,300px) }
+.subtitled .berry-tools + .hint { position:absolute; clip-path:inset(50%) }
+.subtitled main:has(.berry-tools,.whole-set) + #caption { padding:.5em 1em; font-size:1rem }

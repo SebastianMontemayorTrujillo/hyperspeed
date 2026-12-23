@@ -10,6 +10,8 @@
   <style>
   {{css/main.css}}
   {{css/drawing.css}}
+  {{css/hidden.css}}
+  {{css/challenge.css}}
   </style>
 </head>
 <body>
@@ -17,6 +19,7 @@
   {{assets/valle.svg}}
   <header>
     <button id="home" class="tool" aria-label="Volver al valle" hidden><svg aria-hidden="true"><use href="#house"/></svg></button>
+    <span id="mode" hidden></span>
     <span class="brand"><svg aria-hidden="true"><use href="#wing"/></svg>hyperspeed</span>
     <div class="tools">
       <button id="listen" class="tool" aria-label="Escuchar de nuevo"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
@@ -29,15 +32,18 @@
   <dialog aria-labelledby="guide">
     <form method="dialog"><button class="tool" aria-label="Cerrar guía" autofocus>×</button></form>
     <h2 id="guide">Para jugar en familia</h2>
+    <section id="report" hidden></section>
     <section id="cards" hidden></section>
     <div id="instructions">
+    <p>La estrella abre <b>Reto</b>. Guarden silencio en el primer intento. Las preguntas y respuestas iniciales se guardan en este navegador. Aquí pueden revisarlas y borrarlas.</p>
+    <button id="progress">Ver avances</button>
     <label><input type="checkbox" id="subtitles"> Mostrar el texto de la voz</label>
     <p>Elijan una aventura. Usen la bocina para repetir la voz. Cada historia tiene un final y una propuesta para seguir sin pantalla.</p>
     <h3>Prueba sin dar la respuesta</h3>
     <p>Comprueba que vea ambas letras. Pide que señale la I. Al cambiar de lugar, vuelve a preguntar. Si conoce los dos sonidos, recorre M e I de izquierda a derecha y espera a que los junte. En la última tarjeta toca una fruta para quitarla. ¿Cuántas quedan?</p>
     <button id="practice">Tarjetas sin pistas</button>
     <h3>Sonidos</h3>
-    <p>Di «mano» y «mapa» despacito. Las dos empiezan con la sílaba <b>ma</b>. Señala la M. ¿También está al inicio de «mesa»? Prueben con «mono». Si necesita una pista, alarga la m sin añadir una vocal.</p>
+    <p>Di «mano» y «mapa» despacito. Las dos empiezan con la sílaba <b>ma</b>. Señala la M. ¿También está al inicio de «mesa»? Prueben con «música». Si necesita una pista, alarga la m sin añadir una vocal.</p>
     <p>En Leer, deja que intente la palabra antes de tocar las letras. Si pide ayuda, tóquenlas y escuchen las dos partes. Al día siguiente escribe LUNA en papel y cambia la N por P. ¿Qué dice ahora?</p>
     <h3>La merienda</h3>
     <p>Dibujen cinco fresas en papel. Dale dos a un juguete y deja a otro sin fresa. Si hay tantas fresas como juguetes, ¿cómo es que alguien se quedó sin comer? Deja que te muestre una solución.</p>
@@ -45,8 +51,8 @@
     <h3>Dibujo y compu</h3>
     <p>Inventen otra casa para Pío en papel. ¿Cómo sale sin atravesar una pared? Cambien la puerta de lugar y sigan el nuevo camino con el dedo.</p>
     <p>Para mover a Pío en la compu pueden arrastrarlo o elegir el nido con un clic. También sirven Tab y Enter. En la hoja de dibujo, usa las flechas para mover el lápiz y espacio para empezar o dejar de pintar.</p>
-    <p>El dibujo se borra al salir. La partida vive solo en esta ventana. Sin cuentas, anuncios, cámara ni micrófono.</p>
-    <p><small>Mariposa de GCompris © Timothée Giet, 2023. Canasta de OpenMoji © Tonia Reinhardt, 2019. Ambas imágenes se incluyen sin cambios con licencia CC BY-SA 4.0.</small></p>
+    <p>El dibujo se borra al salir. Solo se guardan los primeros intentos de Reto. Sin cuentas, anuncios, cámara ni micrófono.</p>
+    <p><small>Mariposa de GCompris © Timothée Giet, 2023. Canasta de OpenMoji © Tonia Reinhardt, 2019. También usamos ilustraciones de OpenMoji en Reto. Las imágenes se incluyen sin cambios con licencia CC BY-SA 4.0.</small></p>
     </div>
   </dialog>
   <noscript>Activa JavaScript en el navegador para jugar.</noscript>
@@ -56,6 +62,11 @@
   const captions = {{captions}};
   {{js/stimuli.js}}
   {{js/drawing.js}}
+  const pictures = {{pictures}};
+  {{js/progress.js}}
+  {{js/challenge.js}}
+  {{js/report.js}}
+  {{js/hidden.js}}
   {{js/app.js}}
   </script>
   <!--
@@ -69,6 +80,8 @@
   https://im.kendallhunt.com/k5/teachers/kindergarten/unit-5/lesson-14/lesson.html
   https://creativecommons.org/licenses/by/4.0/
   Digital version uses 3 to 5 berries, a basket and a counting aid. Also based on Basic Hiding (Frye et al., 2013).
+  OpenMoji. Unmodified. https://creativecommons.org/licenses/by-sa/4.0/
+  {{docs/imagenes.csv}}
   {{LICENSE}}
   {{assets/OFL.txt}}
   onecourse, OC_Segblend.java and OC_Sm3c.java, created by alan (2016, 2017).

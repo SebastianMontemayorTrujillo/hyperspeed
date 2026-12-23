@@ -22,13 +22,19 @@ def build():
     if not audio or audio.keys() != lines.keys() or not all(audio.values()):
         raise ValueError("Revisa los audios de voz/ y las líneas de guion.csv")
     html = read("index.html")
-    for name in ("css/main.css", "css/drawing.css", "assets/words.svg", "assets/valle.svg",
+    for name in ("css/main.css", "css/drawing.css", "css/hidden.css", "css/challenge.css",
+                 "assets/words.svg", "assets/valle.svg",
+                 "js/progress.js", "js/challenge.js", "js/report.js", "js/hidden.js",
                  "js/stimuli.js", "js/drawing.js", "js/app.js", "LICENSE", "assets/OFL.txt",
-                 "assets/onecourse-LICENSE.txt"):
+                 "assets/onecourse-LICENSE.txt", "docs/imagenes.csv"):
         html = html.replace("{{" + name + "}}", read(name))
     html = html.replace("{{font}}", data(ROOT / "assets/fredoka.woff2"))
     for picture in ("mariposa", "canasta"):
         html = html.replace("{{" + picture + "}}", data(ROOT / "assets" / (picture + ".svg")))
+    with (ROOT / "docs/imagenes.csv").open(encoding="utf-8", newline="") as source:
+        names = [row["nombre"] for row in csv.DictReader(source)]
+    pictures = {name: data(ROOT / "assets/reto" / (name + ".svg")) for name in names}
+    html = html.replace("{{pictures}}", json.dumps(pictures, separators=(",", ":")))
     for tablet, filename in [(False, "hyperspeed.html"), (True, "ipad/index.html")]:
         keys = {key: key for key in lines if not key.endswith("-ipad")}
         if tablet:

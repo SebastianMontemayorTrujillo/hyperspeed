@@ -49,7 +49,7 @@ tecla-ipad,Toca la barra larga debajo del nido para que el pollito salte.
 todos,¡Cinco fresas! Todos tienen una. Toca la flecha para seguir.
 tres,¡Tres fresas para tres pollitos! ¿Cómo lo supiste? Toca la flecha para seguir.
 vacio,Busca al pollito que no tiene ninguna.
-elige-letras,Toca el pato para escuchar cómo empiezan las palabras. Toca las letras para leer con Pío.
+elige-letras,Toca el pato para escuchar. Toca las letras para leer. La estrella es un reto con Pío.
 leer,¿Qué dice aquí? Toca las letras para escuchar las dos partes. Luego elige el dibujo.
 leer-solo,"Ahora tú. ¿Qué dice aquí? Elige el dibujo. Si quieres ayuda, toca las letras."
 pista-leer,Las dos palabras empiezan igual. Toca las letras y escucha bien la última parte.
@@ -67,19 +67,50 @@ lee-mano,¡Aquí dice mano! Toca la flecha.
 lee-mapa,¡Aquí dice mapa! Toca la flecha.
 lee-pato,¡Aquí dice pato! Toca la flecha.
 lee-pala,¡Aquí dice pala! Toca la flecha.
-elige-numeros,Toca la fresa para repartir. O toca la canasta para jugar a las escondidas.
+elige-numeros,Toca la fresa para repartir. Toca la canasta para esconder. La estrella es un reto con Pío.
 grupo-tres,"Hay tres fresas. Cuéntalas. Cuando estés listo, toca la canasta para esconder algunas."
-otra-tres,"Otra vez son tres fresas. Ahora vamos a esconder una cantidad diferente. Toca la canasta."
+otra-tres,Otra vez son tres fresas. Ahora vamos a esconder una cantidad diferente. Toca la canasta.
 grupo-cinco,¡Ahora son cinco fresas! Cuéntalas y toca la canasta.
-ocultas-tres,"Eran tres. ¿Cuántas se escondieron en la canasta? Elige el plato que tiene esa cantidad."
-ocultas-cinco,"Eran cinco. ¿Cuántas se escondieron en la canasta? Elige el plato."
+ocultas-tres,Eran tres. ¿Cuántas se escondieron en la canasta? Elige el plato que tiene esa cantidad.
+ocultas-cinco,Eran cinco. ¿Cuántas se escondieron en la canasta? Elige el plato.
 pista-ocultas,Hay un lugar para cada fresa. Cuenta los lugares vacíos y busca ese plato.
-suma12,"Una afuera y dos adentro. Una y dos son tres. Toca la flecha."
-suma21,"Dos afuera y una adentro. Dos y una también son tres. Toca la flecha."
-suma23,"Dos afuera y tres adentro. Dos y tres son cinco. Toca la flecha."
-fin-esconder,"¡Encontraste las fresas! Ahora juega sin pantalla. Dibuja cuatro estrellas. Tapa algunas con tu mano. ¿Cuántas escondiste?"
+suma12,Una afuera y dos adentro. Una y dos son tres. Toca la flecha.
+suma21,Dos afuera y una adentro. Dos y una también son tres. Toca la flecha.
+suma23,Dos afuera y tres adentro. Dos y tres son cinco. Toca la flecha.
+fin-esconder,¡Encontraste las fresas! Ahora juega sin pantalla. Dibuja cuatro estrellas. Tapa algunas con tu mano. ¿Cuántas escondiste?
 otra-cinco,Seguimos con cinco fresas. Toca la canasta para esconder algunas.
 grupo-cuatro,¡Ahora son cuatro fresas! Cuéntalas y toca la canasta.
 ocultas-cuatro,Eran cuatro. ¿Cuántas se escondieron en la canasta? Elige el plato.
 suma32,Tres afuera y dos adentro. Tres y dos también son cinco. Toca la flecha.
 suma31,Tres afuera y una adentro. Tres y una son cuatro. Toca la flecha.
+grupo-dos,Hay dos fresas. Cuéntalas y toca la canasta.
+grupo-seis,Hay seis fresas. Cuéntalas y toca la canasta.
+arma-dos,Eran dos. ¿Cuántas se escondieron? Toca la fresa para poner esa cantidad en tu plato. Luego toca la palomita.
+arma-cuatro,Eran cuatro. ¿Cuántas se escondieron? Toca la fresa para poner esa cantidad en tu plato. Luego toca la palomita.
+arma-cinco,Eran cinco. ¿Cuántas se escondieron? Toca la fresa para poner esa cantidad en tu plato. Luego toca la palomita.
+arma-seis,Eran seis. ¿Cuántas se escondieron? Toca la fresa para poner esa cantidad en tu plato. Luego toca la palomita.
+pista-arma,Cuenta los lugares vacíos. Pon una fresa por cada lugar. La flecha curva quita una.
+suma11,Una afuera y una adentro. Una y una son dos. Toca la flecha.
+suma13,Una afuera y tres adentro. Una y tres son cuatro. Toca la flecha.
+suma22,Dos afuera y dos adentro. Dos y dos son cuatro. Toca la flecha.
+suma41,Cuatro afuera y una adentro. Cuatro y una son cinco. Toca la flecha.
+suma15,Una afuera y cinco adentro. Una y cinco son seis. Toca la flecha.
+suma24,Dos afuera y cuatro adentro. Dos y cuatro son seis. Toca la flecha.
+suma33,Tres afuera y tres adentro. Tres y tres son seis. Toca la flecha.
+suma42,Cuatro afuera y dos adentro. Cuatro y dos son seis. Toca la flecha.
+suma51,Cinco afuera y una adentro. Cinco y una son seis. Toca la flecha.
+reto-leer,"Intenta leer en voz alta. Toca la flecha para ver los dibujos. Si necesitas ayuda, toca las letras."
+reto-dibujo,"Toca el dibujo que va con las letras. Para pedir ayuda, toca las letras."
+reto-listo,¡Ya acabamos! Inventa un reto para alguien en casa.
+reto-lana,Aquí dice lana.
+reto-nota,Aquí dice nota.
+reto-gato,Aquí dice gato.
+reto-lobo,Aquí dice lobo.
+reto-rosa,Aquí dice rosa.
+reto-foca,Aquí dice foca.
+reto-cama,Aquí dice cama.
+reto-mono,Aquí dice mono.
+reto-boca,Aquí dice boca.
+reto-pila,Una pila.
+reto-vaca,Aquí dice vaca.
+reto-taco,Aquí dice taco.

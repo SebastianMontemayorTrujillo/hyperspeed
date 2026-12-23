@@ -69,7 +69,7 @@ The part we can implement is a small feedback cycle.
 1. **Elicit a choice.** The game asks for a plate or a sound match without giving the answer. Both the order of spoken alternatives and the order of their pictures can reverse together.
 2. **Give information about the error.** A too-small plate prompts a search for more. A too-large plate prompts a search for fewer. A missed sound prompts a slower example. The same question remains available.
 3. **Ask a nearby question.** Change one condition and remove the clue. A successful retry may be elimination or memory. The second five-chick scene and the harder *mano* pair provide fresh contrasts.
-4. **Check later.** A parent can try the new task below. The program does not see the child’s reasoning, estimate mastery, retain attempts or choose a personalized curriculum. A fixed hint cannot tell whether the problem was vocabulary, hearing, counting or mouse control.
+4. **Check later.** A parent can try the new task below. Only Reto keeps first attempts locally and selects the next challenge. The program cannot observe reasoning or establish mastery. A fixed hint cannot tell whether the problem was vocabulary, hearing, counting or mouse control.
 
 ## Reading begins with a distinction the screen can hide
 
@@ -97,7 +97,7 @@ Choose one check. Keep it playful. A repeat in a different position helps rule o
 
 ### Sounds and letters
 
-Say «¿Cuál empieza con la misma sílaba que *mono*, *moto* o *mano*?» Then show M and P on paper in exchanged positions. Ask for the first letter of *música*. The correct picture or spoken choice is *moto*. The letter is M. If the child gives M for both words but struggles with *mo*, return to a slow vowel contrast. If the child can name the letter but cannot make its sound, model the sound.
+Say «¿Cuál empieza con la misma sílaba que *moño*, *molino* o *mano*?» Then show M and P on paper in exchanged positions. Ask for the first letter of *música*. The correct picture or spoken choice is *molino*. The letter is M. If the child gives M for both words but struggles with *mo*, return to a slow vowel contrast. If the child can name the letter but cannot make its sound, model the sound.
 
 ### Quantity and sharing
 

@@ -15,7 +15,21 @@ Cuatro espacios de juego en español de México para jugar antes de leer por cue
 
 En **Familias → Tarjetas sin pistas**, el juego guarda silencio. Pídele que señale la I. Cambia las letras de lugar y vuelve a preguntar. Cuando aparezca **MI**, dale tiempo para juntar los sonidos. En la última tarjeta hay tres fresas. Toca una para quitarla y pregunta «¿Cuántas quedan?». La flecha avanza a mano y la × cierra las tarjetas.
 
-Cada cuento termina con una invitación a jugar sin pantalla. La aplicación funciona sin cuenta, anuncios, cámara, micrófono, telemetría ni historial de respuestas. Las voces se incluyen en el archivo. Un servidor local puede mostrar solicitudes en la terminal.
+Cada cuento termina con una invitación a jugar sin pantalla. La aplicación funciona sin cuenta, anuncios, cámara, micrófono ni telemetría. Solo Reto conserva un historial local. Las voces se incluyen en el archivo. Un servidor local puede mostrar solicitudes en la terminal.
+
+## Probar algo nuevo
+
+La estrella de **Sonidos → Reto** y **Contar → Reto** abre dos turnos. Empiecen antes de practicar. Si resuelve el primero sin pista, el juego busca algo más difícil. Si necesita ayuda, busca algo más sencillo. La práctica normal sigue disponible en **Leer** y **Esconder**.
+
+- **Lectura**. Dale tiempo de decir la palabra antes de tocar la flecha. La flecha muestra los dibujos. Tocar las letras reproduce la respuesta y cuenta como ayuda.
+- **Matemáticas**. Cuenten las fresas y toquen la canasta. Pregunta cuántas se escondieron. Puede poner o quitar fresas del plato antes de confirmar con la palomita.
+- **Familias → Ver avances** separa el primer día de los siguientes. Anota si lo dijo bien antes de elegir, si se equivocó en voz alta o si recibió ayuda. Un acierto entre dos dibujos puede ser casual. Para comprobarlo, escucha cómo lo resuelve otro día.
+
+**Nuevo** significa que esa pregunta no se había mostrado en este historial. Hay 12 palabras y 9 problemas reservados. Se presentan hasta dos nuevos por área al día. Volver al valle sin contestar deja la pregunta como vista. **Repaso** reutiliza preguntas vistas sin cambiar los resultados.
+
+**Un historial por navegador y dirección del juego.** Se guardan la fecha local, la pregunta, la primera elección, el uso de ayuda y una observación opcional. Todos los que usen ese perfil comparten los resultados. La Mac y el iPad llevan historiales separados. Si cambias de navegador, dirección de red o archivo, el historial puede cambiar. Usa el mismo para comparar días. Si el navegador bloquea el almacenamiento, los resultados nuevos solo duran en esa pestaña.
+
+**Familias → Ver avances → Borrar avances** pide confirmación. Al borrar, incluso las preguntas vistas pueden volver a aparecer como nuevas.
 
 ## Preparar los dos archivos
 
@@ -53,7 +67,7 @@ Las pruebas usan Node.js 22 o posterior y Playwright con Chrome y WebKit. No son
 tools=$(mktemp -d)
 npm install --prefix "$tools" --no-audit --no-fund playwright@1.63.0
 "$tools/node_modules/.bin/playwright" install chromium webkit
-CHANNEL=chromium NODE_PATH="$tools/node_modules" node --test test.cjs
+CHANNEL=chromium NODE_PATH="$tools/node_modules" node --test --test-concurrency=1 test*.cjs
 ```
 
 ## Procedencia y licencias
