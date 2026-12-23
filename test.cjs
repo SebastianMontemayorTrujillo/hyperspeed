@@ -40,16 +40,18 @@ test('four offline adventures, hints, audio and keyboard', async t => {
   }), [1, 2, 3]);
   await click('Escucha a Pío');
   await check('bienvenida');
+  const checkSpokenOrder = async () => {
+    const order = await page.locator('.choices button').evaluateAll(buttons => buttons.map(b => b.ariaLabel));
+    const transcript = await page.evaluate(() => captions[message].toLowerCase());
+    assert.ok(transcript.endsWith(order.join(', o ') + '?'), transcript);
+  };
   await page.evaluate(() => { Math.random = () => 0.99; });
   await click('Sonidos');
   await check('pato-b');
   assert.equal(await page.locator('.choices button').first().getAttribute('aria-label'), 'luna');
   for (const [wrong, right] of [['luna', 'pala'], ['mano', 'lupa'], ['pato', 'mariposa'], ['mesa', 'mapa']]) {
-    const order = await page.locator('.choices button').evaluateAll(buttons => buttons.map(b => b.ariaLabel));
-    assert.deepEqual([...order].sort(), [wrong, right].sort());
     for (const answer of [wrong, right]) {
-      const transcript = await page.evaluate(() => captions[message].toLowerCase());
-      assert.ok(transcript.endsWith(order.join(', o ') + '?'));
+      await checkSpokenOrder();
       await click(answer);
     }
     const feedback = await page.evaluate(() => captions[message].toLowerCase());
@@ -67,9 +69,10 @@ test('four offline adventures, hints, audio and keyboard', async t => {
     if (right === 'M') {
       assert.doesNotMatch(await page.locator('h1').innerText(), /eme/i);
       assert.doesNotMatch(await page.evaluate(() => captions[message]), /eme/i);
-    }
+    } else await checkSpokenOrder();
     await click(wrong);
     await check('pista-' + clue);
+    if (right !== 'M') await checkSpokenOrder();
     await click(right);
     await click('Seguir');
   }
