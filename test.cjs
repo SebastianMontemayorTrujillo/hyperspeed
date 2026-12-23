@@ -47,6 +47,7 @@ test('four offline adventures, hints, audio and keyboard', async t => {
   };
   await page.evaluate(() => { Math.random = () => 0.99; });
   await click('Sonidos');
+  await click('Escuchar');
   await check('pato-b');
   assert.equal(await page.locator('.choices button').first().getAttribute('aria-label'), 'luna');
   for (const [wrong, right] of [['luna', 'pala'], ['mano', 'lupa'], ['pato', 'mariposa'], ['mesa', 'mapa']]) {
@@ -62,6 +63,7 @@ test('four offline adventures, hints, audio and keyboard', async t => {
   await exit();
   await page.evaluate(() => { Math.random = () => 0; });
   await click('Sonidos');
+  await click('Escuchar');
   for (const [wrong, right, clue] of [
     ['luna', 'pala', 'pa'], ['mano', 'lupa', 'lu'], ['pato', 'mariposa', 'ma'],
     ['mesa', 'mapa', 'parecidas'], ['P', 'M', 'eme']
@@ -77,6 +79,45 @@ test('four offline adventures, hints, audio and keyboard', async t => {
     await click('Seguir');
   }
   await check('fin-sonidos');
+  await exit();
+  for (const reversed of [false, true]) {
+    await page.evaluate(reverse => {
+      const pick = reverse ? 0.99 : 0;
+      const draws = [pick, 0.99, pick, 0, pick, 0.99];
+      Math.random = () => draws.shift() ?? pick;
+    }, reversed);
+    await click('Sonidos');
+    await click('Leer');
+    for (const pair of [['luna', 'lupa'], ['mano', 'mapa'], ['pato', 'pala']]) {
+      const [right, wrong] = reversed ? [...pair].reverse() : pair;
+      const print = page.locator('.blend');
+      assert.equal((await print.textContent()).toLowerCase(), right);
+      const names = () => page.locator('.choices button').evaluateAll(btns => btns.map(b => b.ariaLabel));
+      const choices = await names();
+      assert.deepEqual(choices, pair[0] === 'mano' ? [...pair].reverse() : pair);
+      assert.ok(!await page.evaluate(word => captions[message].toLowerCase().includes(word), right));
+      await click(wrong);
+      await check('pista-leer');
+      assert.deepEqual(await names(), choices);
+      await print.click();
+      await check('silaba-' + right.slice(0, 2));
+      await page.waitForFunction(part => message === 'silaba-' + part, right.slice(2));
+      await page.waitForFunction(() => voice.ended && !document.querySelector('.blend[data-part]'));
+      await print.click();
+      await click(right);
+      await check('lee-' + right);
+      assert.equal(await page.locator('.matched .word').textContent(), right.toUpperCase());
+      await click('Seguir');
+    }
+    await check('fin-leer');
+    await exit();
+  }
+  await click('Sonidos');
+  await click('Leer');
+  await click('LUPA, escuchar por partes');
+  await click('Guía para familias');
+  assert.ok(await page.evaluate(() => voice.paused && !voice.onended));
+  await click('Cerrar guía');
   await exit();
   await click('Contar');
   await click('2 fresas');
@@ -156,6 +197,7 @@ test('iPad touch edition, portrait and landscape', async t => {
     assert.equal(await page.locator('#cards .fruit:visible').count(), 2);
     await tap('Cerrar guía');
     await tap('Sonidos');
+    await tap('Escuchar');
     for (const answer of ['pala', 'lupa', 'mariposa', 'mapa', 'M']) {
       await tap(answer);
       if (answer === 'mariposa') {
@@ -168,6 +210,19 @@ test('iPad touch edition, portrait and landscape', async t => {
       }
       await tap('Seguir');
     }
+    await exit();
+    await tap('Sonidos');
+    await tap('Leer');
+    for (let i = 0; i < 3; i++) {
+      const word = (await page.locator('.blend').textContent()).toLowerCase();
+      if (i === 0) {
+        await tap(word.toUpperCase() + ', escuchar por partes');
+        await page.waitForFunction(part => message === 'silaba-' + part && voice.currentTime > 0, word.slice(2));
+      }
+      await tap(word);
+      await tap('Seguir');
+    }
+    assert.equal(await page.evaluate(() => message), 'fin-leer');
     await exit();
     await tap('Contar');
     for (const n of [3, 5, 4]) {

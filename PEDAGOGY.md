@@ -67,6 +67,14 @@ Say *mano*, *mapa*, *mesa*. **MA** is the initial syllable of the first two. **/
 
 The design draws on [IES, Preparing Young Children for School, recommendation 6](https://ies.ed.gov/ncee/WWC/PracticeGuide/30) and [Rosemberg and Stein, Guía 3, pp. 31–34](https://www.unicef.org/argentina/media/716/file/Juegos%20con%20palabras%20y%20conceptos%20para%20promover%20el%20aprendizaje%20del%20vocabulario.pdf#page=32). The guide concerns early instruction. The particular drawings and recordings still need testing with local speakers. [A discussion of ambiguous picture labels](https://www.losandes.com.ar/por-las-redes/un-dolor-de-cabeza-el-ejercicio-para-ninos-de-5-anos-que-nadie-logro-resolver-y-se-volvio-viral) suggests a useful failure check.
 
+### Can the child use the end of a word?
+
+Choose **Sonidos → Leer**. Each round draws one printed word from a pair and separately shuffles the pictures. *Luna* and *lupa* differ by one consonant. *Mano* and *mapa*, then *pato* and *pala*, share a first syllable but differ in the second. Give the child a chance to choose before offering sound. If they tap the word, the print separates, each part is spoken and underlined, then the print rejoins. A wrong attempt keeps the pictures in place. The narrator names the whole word only after a match.
+
+Note whether the first choice came before or after hearing the parts. Both are useful, but listening and blending aloud is a different task from decoding print. A screen reader can vocalize the label, which also counts as help. All six pictures are familiar from the listening activity. A correct selection could still be a guess or recognition of the whole shape.
+
+**Try a change on paper.** On another day, write LUNA. Cover N with a paper P. Ask «¿Y ahora qué dice? ¿Qué cambió?» Let the child draw the result before showing either picture. If they read the first word again, point to the changed letter and compare the final syllables. Stop after one try if interest fades.
+
 **Paper bridge.** Write M and A on separate sheets. Model a sustained /m/ flowing into /a/. Slide the sheets together. Replace A with a vowel the child already knows. Let them blend without seeing a picture. If the vowel is unfamiliar, teach it separately first. When ready, two MA cards let the child try *MAMÁ* with the accent added to the second A. Because this word is highly familiar, check another combination before claiming the child can decode new print.
 
 ## What to look for tomorrow

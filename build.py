@@ -23,7 +23,8 @@ def build():
         raise ValueError("Revisa los audios de voz/ y las líneas de guion.csv")
     html = read("index.html")
     for name in ("css/main.css", "css/drawing.css", "assets/words.svg", "assets/valle.svg",
-                 "js/stimuli.js", "js/drawing.js", "js/app.js", "LICENSE", "assets/OFL.txt"):
+                 "js/stimuli.js", "js/drawing.js", "js/app.js", "LICENSE", "assets/OFL.txt",
+                 "assets/onecourse-LICENSE.txt"):
         html = html.replace("{{" + name + "}}", read(name))
     html = html.replace("{{font}}", data(ROOT / "assets/fredoka.woff2"))
     html = html.replace("{{mariposa}}", data(ROOT / "assets/mariposa.svg"))

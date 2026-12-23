@@ -16,7 +16,13 @@ function updateCaption() {
 
 subtitles.onchange = updateCaption;
 
+function stopParts() {
+  voice.onended = null;
+  stage.querySelector('.blend')?.removeAttribute('data-part');
+}
+
 function say(id) {
+  stopParts();
   message = id;
   updateCaption();
   audioStatus.hidden = true;
@@ -34,6 +40,7 @@ function focusSpace() {
   stage.querySelector('.space')?.focus({preventScroll: true});
 }
 listen.onclick = () => {
+  if (message.startsWith('silaba-')) return stage.querySelector('.blend').click();
   say(message);
   focusSpace();
 };
@@ -45,6 +52,7 @@ guide.onclose = () => {
   focusSpace();
 };
 document.querySelector('#family').onclick = () => {
+  stopParts();
   voice.pause();
   guide.showModal();
 };
@@ -89,6 +97,7 @@ function show(title, content) {
 }
 
 function valley() {
+  stopParts();
   voice.pause();
   message = 'bienvenida';
   updateCaption();
@@ -103,7 +112,7 @@ function valley() {
       <button>${art('computer')}Compu</button>
     </div>`);
   stage.querySelector('.hero').onclick = () => say('bienvenida');
-  const start = [() => sounds(0), () => count(0), drawGame, computer];
+  const start = [soundsMenu, () => count(0), drawGame, computer];
   stage.querySelectorAll('.adventures button').forEach((button, i) => {
     button.onclick = () => {
       home.hidden = false;
@@ -124,6 +133,7 @@ function next(id, action) {
 
 function finish(id) {
   const [title, caption] = {
+    'fin-leer': ['¡Descubriste las palabras!', 'Dibuja una luna. ¿Cómo cambiarías LUNA para que diga LUPA?'],
     'fin-sonidos': ['¡Todos en el nido!', 'Busca algo que empiece como mano.'],
     'fin': ['¡Todos merendaron!', 'Dibuja animales y reparte frutas de papel. ¿Y si llega uno más?'],
     'fin-dibujo': ['¡Tu dibujo está listo!', 'En papel, dibuja una casa para un pollito gigante.'],
@@ -143,6 +153,55 @@ function finish(id) {
 function hint(id, text) {
   stage.querySelector('.hint').textContent = text;
   say(id);
+}
+
+function choose(title, clip, first, second) {
+  show(title, '<div class="row adventures routes">' +
+    [first, second].map(([picture, name]) => '<button>' + picture + name + '</button>').join('') +
+    '</div>');
+  const buttons = stage.querySelectorAll('button');
+  buttons[0].onclick = first[2];
+  buttons[1].onclick = second[2];
+  say(clip);
+}
+
+function soundsMenu() {
+  choose('¿Escuchamos o leemos?', 'elige-letras',
+    [art('pato'), 'Escuchar', () => sounds(0)],
+    ['<span class="letter-art" aria-hidden="true">MA</span>', 'Leer', () => readWord(0)]);
+}
+
+// Adapted from onecourse OC_Sm3c and OC_Segblend by alan (2016–17), Apache-2.0.
+// Choose the word before shuffling. Spanish syllables are optional help, with the whole word saved for feedback.
+const readingPairs = [['luna', 'lupa'], ['mano', 'mapa'], ['pato', 'pala']];
+
+function readWord(i) {
+  const pair = readingPairs[i];
+  const word = pair[Math.floor(Math.random() * pair.length)];
+  const options = shuffle(pair);
+  const parts = [word.slice(0, 2), word.slice(2)];
+  show('¿Qué dice aquí?', `
+    <button class="blend" aria-label="${word.toUpperCase()}, escuchar por partes"><span>${parts[0]}</span><span>${parts[1]}</span>${art('speaker')}</button>
+    <div class="row choices">
+      ${options.map(w => `<button aria-label="${w}">${art(w)}</button>`).join('')}
+    </div>
+    <div role="status" class="hint"></div>`);
+  const label = stage.querySelector('.blend');
+  function playPart(index) {
+    say('silaba-' + parts[index]);
+    label.dataset.part = index;
+    voice.onended = () => index === 0 ? playPart(1) : stopParts();
+  }
+  label.onclick = () => playPart(0);
+  stage.querySelectorAll('.choices button').forEach((button, j) => {
+    button.onclick = () => {
+      if (options[j] !== word) return hint('pista-leer', 'Escucha el final.');
+      show('¡Lo encontraste!', `<div class="row matched"><div>${art(word)}
+        <span class="word">${parts[0].toUpperCase()}<b>${parts[1].toUpperCase()}</b></span></div></div>`);
+      next('lee-' + word, () => i + 1 < readingPairs.length ? readWord(i + 1) : finish('fin-leer'));
+    };
+  });
+  say(i ? 'leer-solo' : 'leer');
 }
 
 // Each pair follows the spoken order of its first recording.
@@ -196,7 +255,7 @@ function bird(berries) {
 function shuffle(array) {
   const copy = array.slice();
   let m = copy.length;
-  while (m) {
+  while (m > 1) {
     const i = Math.floor(Math.random() * m--);
     [copy[m], copy[i]] = [copy[i], copy[m]];
   }

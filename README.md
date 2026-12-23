@@ -4,7 +4,8 @@ Cuatro aventuras cortas en español de México para jugar antes de leer por cuen
 
 ![Pío en el valle con las cuatro opciones de juego y el botón Familias](docs/valle.png)
 
-- **Sonidos** lleva cinco pollitos a su nido. Para *mano* elige entre *mariposa* y *pato*. Luego cambian los dibujos. ¿Cuál empieza con la misma sílaba que *mano*, *mesa* o *mapa*?
+- **Sonidos → Escuchar** lleva cinco pollitos a su nido. Para *mano* elige entre *mariposa* y *pato*. Luego escucha la diferencia entre *mesa* y *mapa*.
+- **Sonidos → Leer** muestra una palabra y dos dibujos que empiezan igual. Intenta leerla. Tócala para escuchar las sílabas y ver cómo se juntan. Entre LUNA y LUPA solo cambia una letra.
 - **Contar** reparte fresas, averigua cuántas faltan y arregla un reparto injusto moviendo una sola fruta.
 - **Dibujar** permite crear una casa, cambiar de color y deshacer un trazo. El dibujo se queda a la vista al terminar y desaparece al salir.
 - **Compu** practica mover, hacer clic, arrastrar y usar la barra espaciadora. En el iPad las instrucciones piden tocar, arrastrar y usar una barra en pantalla.
@@ -56,6 +57,7 @@ CHANNEL=chromium NODE_PATH="$tools/node_modules" node --test test.cjs
 
 Este proyecto deriva de [BlitzCount, versión 1.8.3](https://github.com/KorbinianP/BlitzCount/tree/896501781aac0703109225cf5775e662c072126d). Conserva en [stimuli.js](js/stimuli.js) la distribución de puntos y adapta el generador de frutas. Esta rama se centra en los cuentos web. El historial mantiene la aplicación original y su versión para Android. El código y las ilustraciones originales de esta edición se distribuyen bajo [MIT](LICENSE).
 
+- Para **Leer** se adaptaron [la separación y unión de sílabas](https://github.com/XPRIZE/GLEXP-Team-onebillion/blob/4e590b8b5c418c87444da1b4605df2f768d24368/app/src/main/java/org/onebillion/onecourse/mainui/oc_lettersandsounds/OC_Segblend.java#L240-L329) y [la elección entre imágenes](https://github.com/XPRIZE/GLEXP-Team-onebillion/blob/4e590b8b5c418c87444da1b4605df2f768d24368/app/src/main/java/org/onebillion/onecourse/mainui/oc_lettersandsounds/OC_Sm3c.java#L25-L69) de onecourse, de alan (2016 y 2017), con [licencia Apache 2.0](assets/onecourse-LICENSE.txt). En esta versión web el niño pide la ayuda al tocar la palabra. La narración en español y los ejemplos son propios.
 - Las tarjetas toman las vocales del primer nivel en español de [GCompris](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/click_on_letter/resource/levels-es.json), de Bruno Coudoin ([CC0](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/REUSE.toml#L1468-L1471)). Se excluyó la Y para evitar la ambigüedad de su sonido.
 - La [mariposa de GCompris](https://github.com/KDE/gcompris/blob/fada5add01db6042652752f0f2d209c1321ad10d/src/activities/memory-enumerate/resource/butterfly.svg) es obra de Timothée Giet (2023). Se incluye [sin cambios](assets/mariposa.svg) bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - La función que cambia el orden de las opciones se adaptó de [jsPsych 6.3.1](https://github.com/jspsych/jsPsych/blob/fb2ad412242e60cad5ea9531546158aa70ab9e7b/jspsych.js#L2200-L2218), de Joshua R. de Leeuw ([MIT](https://github.com/jspsych/jsPsych/blob/fb2ad412242e60cad5ea9531546158aa70ab9e7b/license.txt)).

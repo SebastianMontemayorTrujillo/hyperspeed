@@ -57,6 +57,18 @@ main:has(.hero) h1 {
 .adventures button:nth-child(2) { --tint:#ffded0 }
 .adventures button:nth-child(3) { --tint:#d4f6ec }
 .adventures button:nth-child(4) { --tint:#e8e3ff }
+.routes .letter-art { display:grid; place-items:center; height:65%; color:#913827; font-size:clamp(35px,8vmin,76px) }
+.blend {
+  display:flex; position:relative; align-items:center; justify-content:center; gap:0;
+  padding:.16em .52em .26em; min-width:4.6em; border-radius:.32em;
+  font-size:min(14vw,13svh,120px); text-transform:uppercase; font-weight:600;
+  background:#fffdf4; box-shadow:0 6px 0 #dcc295; margin-bottom:2svh;
+}
+.blend .art { position:absolute; right:-.12em; bottom:-.12em; width:.6em; height:.6em; background:#006e62; color:white; border-radius:50%; padding:.1em }
+/* onecourse centers the two parts as they separate and rejoin. */
+.blend[data-part] { gap:.46em }
+@media (prefers-reduced-motion:no-preference) { .blend { transition:gap .6s ease-in-out } }
+.blend[data-part="0"] span:first-child,.blend[data-part="1"] span:nth-child(2) { color:#a93325; text-decoration:underline }
 .trail { gap:6px }
 .trail .art { width:clamp(32px,6.5svh,78px); aspect-ratio:1; height:auto }
 .clue { width:min(48vw,28svh,310px); aspect-ratio:1; filter:drop-shadow(0 5px 0 #ffffffcd) }
