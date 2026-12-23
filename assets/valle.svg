@@ -1,0 +1,105 @@
+<svg class="valley" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#83d5ff"/><stop offset=".51" stop-color="#e5fbff"/><stop offset=".8" stop-color="#fff6c7"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#ceed82"/><stop offset="1" stop-color="#84cc70"/>
+    </linearGradient>
+    <linearGradient id="down" x2=".2" y2="1">
+      <stop stop-color="#fff698"/><stop offset=".65" stop-color="#ffda38"/><stop offset="1" stop-color="#ffad25"/>
+    </linearGradient>
+    <symbol id="wing" viewBox="0 0 42 36">
+      <path d="M37 4C31 20 28 31 13 32L3 23H15L5 14H19L10 5Z" fill="#f6b400" stroke="#143e44" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="house" viewBox="0 0 32 32">
+      <path d="M3 14 16 3l13 11m-23-1v14h7v-9h6v9h7V13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 32 32">
+      <path d="M16 8C13 5 7 5 3 6v19q8-2 13 1 5-3 13-1V6q-8-2-13 2v18" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="speaker" viewBox="0 0 32 32">
+      <path d="M4 11h5l8-6v22l-8-6H4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 11q5 5 0 10M26 6q9 10 0 20" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 40 40">
+      <path d="M6 20h28M21 7l13 13-13 13" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="berry" viewBox="0 0 74 82" stroke-linejoin="round" stroke="#752f29" stroke-width="3.2">
+      <path d="M36 19C4 5-6 36 14 60Q35 93 57 61C77 33 68 5 36 19Z" fill="#f94d4c"/>
+      <path d="M12 53Q39 85 64 42Q60 59 43 73Q28 83 12 53Z" stroke="none" fill="#c32943"/>
+      <path d="M15 18q9-7 16-4L35 3l8 11q8-3 18 2l-12 6 4 10-16-6-14 7 2-10Z" fill="#73bf53" stroke="#285435"/>
+      <path d="M14 38l2 4m12 5 1 4m11-14v4m13 4-2 4M39 58v4" stroke="#fff4a0" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="chick" viewBox="0 0 180 180" stroke="#633521" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="90" cy="163" rx="68" ry="9" fill="#274229" opacity=".15" stroke="none"/>
+      <path d="M61 142Q31 157 48 164Q67 169 77 150M114 141Q147 155 131 164Q111 168 101 150" fill="#ff9435"/>
+      <path d="M50 101C33 92 11 99 8 121Q17 137 50 121M130 103C149 91 168 96 172 116Q155 132 128 121" fill="#ffbc24"/>
+      <path d="M30 95C34 125 24 154 89 155Q153 153 150 96Z" fill="url(#down)"/>
+      <path d="M52 141Q84 157 126 141Q119 108 89 116Q59 114 52 141" fill="#fff6c8" stroke="none"/>
+      <path d="M126 111Q155 122 160 145L141 139 132 149 114 116" fill="#e53d32"/>
+      <path d="M37 97Q39 125 82 126Q124 128 143 109L138 96Z" fill="#ff5943"/>
+      <path d="M48 110Q80 126 124 114" stroke="#ffb44e" stroke-width="4" fill="none"/>
+      <path d="M73 30C48 4 80 4 93 22Q118-1 113 28C143 32 166 53 158 87C153 114 117 119 88 118C42 119 12 105 20 68Q28 35 73 30Z" fill="url(#down)"/>
+      <path d="M38 61Q43 50 59 46" fill="none" stroke="#fffdd1" stroke-width="7"/>
+      <g stroke="none">
+        <ellipse cx="44" cy="90" rx="12" ry="7" fill="#ff9b60"/><ellipse cx="133" cy="90" rx="12" ry="7" fill="#ff9b60"/>
+        <g id="peep-eye"><ellipse cx="62" cy="75" rx="8.8" ry="12" fill="#402720"/><circle cx="60" cy="71" r="3.5" fill="white"/><circle cx="65" cy="80" r="1.4" fill="#ffdd98"/></g>
+        <use href="#peep-eye" x="54"/>
+      </g>
+      <path d="M75 89Q88 108 103 89" fill="#f56835" stroke-width="3"/>
+      <path d="M74 87Q89 73 104 87Q90 98 74 87Z" stroke-width="3.4" fill="#ffa229"/>
+    </symbol>
+    <symbol id="nested" viewBox="0 0 160 160">
+      <use href="#chick" x="18" y="-6" width="124" height="124"/>
+      <clipPath id="rim"><path d="M0 78Q80 129 160 78V160H0Z"/></clipPath>
+      <use href="#nest" width="160" height="160" clip-path="url(#rim)"/>
+    </symbol>
+    <path id="cloud" d="M0 50Q-4 26 32 28C43-6 98-15 117 19Q148 4 162 31C199 26 206 66 179 67H24Q2 66 0 50" fill="#fffdf6"/>
+    <g id="pine">
+      <path d="M0-36V4" stroke="#977150" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-5-145Q0-160 6-145L33-84 22-88 47-39Q56-19 0-17Q-55-18-45-39L-22-88-34-83Z" fill="#258b78"/>
+      <path d="M0-146Q-2-43 18-23Q-58-17-45-39L-22-88-34-83Z" fill="#48af7e"/>
+    </g>
+    <g id="flower">
+      <path d="M1 1v18q-13-1-15-9 13-2 15 9" fill="#369e5c" stroke="#369e5c" stroke-width="3"/>
+      <path d="M0-7C-10-25-22-9-9 0Q-26 2-16 12Q-9 15-4 7Q1 24 9 12L7 5Q22 11 19 0Q17-6 9-5Q17-20 4-17Z" fill="ivory"/>
+      <circle r="6" fill="#ffb630"/>
+    </g>
+    <g id="shrubs">
+      <path d="M0 0Q35-72 83-39Q104-114 171-68Q230-60 204 0Z" fill="#359968"/>
+      <path d="M-18 0C-29-104 53-120 62-53Q92-70 119-27Q168-57 191 0" fill="#64ba62"/>
+      <path d="M-30 0Q37-96 86 0M59 0Q71-26 130-13L160 0" fill="#207759"/>
+      <use href="#flower" transform="translate(102 -55) scale(.84)"/>
+    </g>
+    <path id="grass-blade" d="M-13 0Q-22-28-4-7Q-2-40 4-7Q24-24 11 0Z" fill="#57ae63"/>
+    <g id="edge">
+      <use href="#pine" transform="translate(157 534) scale(.87)"/>
+      <use href="#pine" transform="translate(80 542) scale(1.52)"/>
+      <use href="#pine" transform="translate(236 559) scale(.64)"/>
+      <use href="#shrubs" transform="translate(-42 612) scale(1.23)"/>
+      <use href="#grass-blade" x="199" y="688"/>
+      <use href="#grass-blade" x="325" y="575"/>
+      <use href="#flower" x="138" y="721"/>
+      <use href="#flower" transform="translate(185 750) scale(.68)"/>
+      <use href="#shrubs" transform="translate(-36 905) scale(1.6)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+  <circle cx="1133" cy="205" r="97" fill="#fff8c2" opacity=".4"/>
+  <circle cx="1133" cy="205" r="75" fill="#fff4aa"/>
+  <use href="#cloud" transform="translate(112 152) scale(1.35)" />
+  <use href="#cloud" transform="translate(1121 208) scale(1.32)"/>
+  <use href="#cloud" transform="translate(385 305) scale(.62)" opacity=".8"/>
+  <use href="#cloud" transform="translate(856 89) scale(.55)" opacity=".78"/>
+  <path d="M0 459Q150 380 303 456Q418 344 567 423Q669 356 821 425Q976 361 1121 420Q1275 287 1440 406V900H0Z" fill="#83d3bd"/>
+  <path d="M0 373Q181 368 449 489Q811 550 1006 479Q1257 426 1440 466V900H0Z" fill="#6fc592"/>
+  <path d="M0 568Q526 442 788 542Q1242 599 1440 439V900H0Z" fill="#92d570"/>
+  <path d="M0 600Q680 408 1440 586V900H0Z" fill="url(#grass)"/>
+  <path d="M470 900Q864 675 665 596Q617 565 757 510Q680 574 745 590Q1048 673 880 900" fill="#f9e29d"/>
+  <use href="#edge"/><use href="#edge" transform="translate(1440 10) scale(-1 1)"/>
+  <use href="#grass-blade" x="851" y="539"/><use href="#grass-blade" x="498" y="821"/>
+  <use href="#flower" x="979" y="770"/><use href="#flower" x="570" y="561"/>
+  <use href="#flower" transform="translate(455 771) scale(.74)"/>
+  <use href="#flower" transform="translate(838 565) scale(.56)"/>
+</svg>
