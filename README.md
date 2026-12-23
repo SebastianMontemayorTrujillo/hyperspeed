@@ -2,6 +2,8 @@
 
 Cuatro aventuras cortas en español de México para jugar antes de leer por cuenta propia. Toca a Pío para escuchar el menú. Empieza por **Sonidos** o **Contar**. La bocina repite la pista actual. En **Familias** puedes activar el texto de la narración.
 
+![Pío en el valle con las cuatro opciones de juego y el botón Familias](docs/valle.png)
+
 - **Sonidos** lleva cinco pollitos a su nido. Primero escucha qué palabras empiezan igual. Luego distingue *ma* de *me* y busca una letra.
 - **Contar** reparte fresas, averigua cuántas faltan y arregla un reparto injusto moviendo una sola fruta.
 - **Dibujar** permite crear una casa, cambiar de color y deshacer un trazo. El dibujo se queda a la vista al terminar y desaparece al salir.
